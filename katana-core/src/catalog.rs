@@ -103,16 +103,11 @@ fn meta(prefix: &str, area_label: &'static str, area: &AreaMap, b: &Bind) -> Par
         && matches!(b.ty, Ty::U8 | Ty::U16)
         && p.min == 0
         && p.max >= 10;
-    let help = match (b.ty, b.catalog) {
-        (Ty::Text, _) => format!("Up to {} characters.", p.enc.width()),
-        (Ty::Bool, _) => String::new(),
-        (_, Some(c)) => format!("One of the `{c}` catalog's names."),
-        _ => format!(
-            "{} to {}{}.",
-            p.min,
-            p.max,
-            b.unit.map(|u| format!(" {u}")).unwrap_or_default()
-        ),
+    // The range, unit and value names are in `kind` / `catalog` already; help
+    // only carries what they don't say.
+    let help = match b.ty {
+        Ty::Text => format!("Up to {} printable ASCII characters.", p.enc.width()),
+        _ => String::new(),
     };
     ParamMeta {
         path: leak(format!("{prefix}.{}", b.path)),

@@ -246,10 +246,10 @@ pub fn patch_of_address(address: &[u8]) -> Option<String> {
 /// The group key (e.g. `chorus`) holding the parameters of MOD/FX type
 /// `fx_type`, so an editor shows only the active type's controls.
 #[wasm_bindgen(js_name = fxTypeGroup)]
-pub fn fx_type_group(fx_type: i64) -> Option<String> {
+pub fn fx_type_group(fx_type: i32) -> Option<String> {
     mk2::map::FX_TYPE_GROUPS
         .iter()
-        .find(|(v, _)| *v == fx_type)
+        .find(|(v, _)| *v == i64::from(fx_type))
         .map(|(_, g)| g.to_string())
 }
 
