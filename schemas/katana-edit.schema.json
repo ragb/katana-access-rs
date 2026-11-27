@@ -1,0 +1,4718 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Patch",
+  "description": "`root`.",
+  "type": "object",
+  "properties": {
+    "amp": {
+      "$ref": "#/$defs/Amp"
+    },
+    "assign": {
+      "$ref": "#/$defs/Assign"
+    },
+    "booster": {
+      "$ref": "#/$defs/Booster"
+    },
+    "chain": {
+      "$ref": "#/$defs/Chain"
+    },
+    "contour": {
+      "$ref": "#/$defs/Contour"
+    },
+    "contour_1": {
+      "$ref": "#/$defs/ContourSetting"
+    },
+    "contour_2": {
+      "$ref": "#/$defs/ContourSetting"
+    },
+    "contour_3": {
+      "$ref": "#/$defs/ContourSetting"
+    },
+    "controls": {
+      "$ref": "#/$defs/Controls"
+    },
+    "delay": {
+      "$ref": "#/$defs/Delay"
+    },
+    "delay2": {
+      "$ref": "#/$defs/Delay"
+    },
+    "eq": {
+      "$ref": "#/$defs/Eq"
+    },
+    "eq2": {
+      "$ref": "#/$defs/Eq"
+    },
+    "fx": {
+      "$ref": "#/$defs/FxSlot"
+    },
+    "master_key": {
+      "description": "Master key, 0..=11, catalog `master_key`.",
+      "type": "integer",
+      "format": "uint8",
+      "maximum": 255,
+      "minimum": 0
+    },
+    "mod": {
+      "$ref": "#/$defs/FxSlot"
+    },
+    "name": {
+      "description": "Patch name.",
+      "type": "string"
+    },
+    "noise_suppressor": {
+      "$ref": "#/$defs/NoiseSuppressor"
+    },
+    "panel": {
+      "$ref": "#/$defs/Panel"
+    },
+    "pedal_fx": {
+      "$ref": "#/$defs/PedalFx"
+    },
+    "reserved": {
+      "$ref": "#/$defs/PatchReserved",
+      "default": {}
+    },
+    "reverb": {
+      "$ref": "#/$defs/Reverb"
+    },
+    "send_return": {
+      "$ref": "#/$defs/SendReturn"
+    },
+    "solo": {
+      "$ref": "#/$defs/Solo"
+    },
+    "solo_delay": {
+      "$ref": "#/$defs/SoloDelay"
+    },
+    "solo_eq": {
+      "$ref": "#/$defs/SoloEq"
+    },
+    "variations": {
+      "$ref": "#/$defs/Variations"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "booster",
+    "amp",
+    "eq",
+    "eq2",
+    "mod",
+    "fx",
+    "delay",
+    "delay2",
+    "reverb",
+    "pedal_fx",
+    "send_return",
+    "noise_suppressor",
+    "master_key",
+    "solo",
+    "contour",
+    "controls",
+    "chain",
+    "variations",
+    "panel",
+    "assign",
+    "solo_eq",
+    "solo_delay",
+    "contour_1",
+    "contour_2",
+    "contour_3"
+  ],
+  "$defs": {
+    "AcGuitarSim": {
+      "description": "`mod.ac_guitar_sim`.",
+      "type": "object",
+      "properties": {
+        "body": {
+          "description": "Body, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "level": {
+          "description": "Level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "low": {
+          "description": "Low, -50..=50.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "top": {
+          "description": "High, -50..=50.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "top",
+        "body",
+        "low",
+        "level"
+      ]
+    },
+    "AcProcessor": {
+      "description": "`mod.ac_processor`.",
+      "type": "object",
+      "properties": {
+        "ac_processor_type": {
+          "description": "Type, 0..=3, catalog `ac_processor_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "bass": {
+          "description": "Bass, -50..=50.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "level": {
+          "description": "Level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "mid": {
+          "description": "Middle, -50..=50.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "mid_f": {
+          "description": "Middle freq, 0..=27, catalog `eq_freq`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "presence": {
+          "description": "Presence, -50..=50.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "treble": {
+          "description": "Treble, -50..=50.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "ac_processor_type",
+        "bass",
+        "mid",
+        "mid_f",
+        "treble",
+        "presence",
+        "level"
+      ]
+    },
+    "Amp": {
+      "description": "`amp`.",
+      "type": "object",
+      "properties": {
+        "bass": {
+          "description": "Bass, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "bright": {
+          "description": "Bright, 0..=1.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "cabinet_resonance": {
+          "description": "Cabinet resonance, 0..=2, catalog `cabinet_resonance`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "gain": {
+          "description": "Gain, 0..=120.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "level": {
+          "description": "Level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "middle": {
+          "description": "Middle, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "preamp_type": {
+          "description": "Preamp type, 0..=32.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "presence": {
+          "description": "Presence, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "solo_level": {
+          "description": "Solo level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "solo_sw": {
+          "description": "Solo.",
+          "type": "boolean"
+        },
+        "treble": {
+          "description": "Treble, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "preamp_type",
+        "gain",
+        "bass",
+        "middle",
+        "treble",
+        "presence",
+        "level",
+        "bright",
+        "solo_sw",
+        "solo_level",
+        "cabinet_resonance"
+      ]
+    },
+    "Assign": {
+      "description": "`assign`.",
+      "type": "object",
+      "properties": {
+        "exp_pedal": {
+          "$ref": "#/$defs/KnobAssign"
+        },
+        "exp_pedal_range": {
+          "$ref": "#/$defs/PedalRange"
+        },
+        "ga_fc_ex_exp1": {
+          "$ref": "#/$defs/KnobAssign"
+        },
+        "ga_fc_ex_exp1_range": {
+          "$ref": "#/$defs/PedalRange"
+        },
+        "ga_fc_ex_exp2": {
+          "$ref": "#/$defs/KnobAssign"
+        },
+        "ga_fc_ex_exp2_range": {
+          "$ref": "#/$defs/PedalRange"
+        },
+        "ga_fc_ex_exp3": {
+          "$ref": "#/$defs/KnobAssign"
+        },
+        "ga_fc_ex_exp3_range": {
+          "$ref": "#/$defs/PedalRange"
+        },
+        "ga_fc_exp1": {
+          "$ref": "#/$defs/KnobAssign"
+        },
+        "ga_fc_exp1_range": {
+          "$ref": "#/$defs/PedalRange"
+        },
+        "ga_fc_exp2": {
+          "$ref": "#/$defs/KnobAssign"
+        },
+        "ga_fc_exp2_range": {
+          "$ref": "#/$defs/PedalRange"
+        },
+        "ga_fc_exp3": {
+          "$ref": "#/$defs/KnobAssign"
+        },
+        "ga_fc_exp3_range": {
+          "$ref": "#/$defs/PedalRange"
+        },
+        "knob": {
+          "$ref": "#/$defs/KnobAssign"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "knob",
+        "exp_pedal",
+        "exp_pedal_range",
+        "ga_fc_exp1",
+        "ga_fc_exp1_range",
+        "ga_fc_exp2",
+        "ga_fc_exp2_range",
+        "ga_fc_exp3",
+        "ga_fc_exp3_range",
+        "ga_fc_ex_exp1",
+        "ga_fc_ex_exp1_range",
+        "ga_fc_ex_exp2",
+        "ga_fc_ex_exp2_range",
+        "ga_fc_ex_exp3",
+        "ga_fc_ex_exp3_range"
+      ]
+    },
+    "AutoWah": {
+      "description": "`mod.auto_wah`.",
+      "type": "object",
+      "properties": {
+        "auto_wah_mode": {
+          "description": "Mode, 0..=1, catalog `t_wah_mode`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "depth": {
+          "description": "Depth, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "direct_mix": {
+          "description": "Diret mix, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "freq": {
+          "description": "Freq, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "level": {
+          "description": "Effect level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "peak": {
+          "description": "Peak, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "rate": {
+          "description": "Rate, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "auto_wah_mode",
+        "freq",
+        "peak",
+        "rate",
+        "depth",
+        "direct_mix",
+        "level"
+      ]
+    },
+    "Booster": {
+      "description": "`booster`.",
+      "type": "object",
+      "properties": {
+        "booster_type": {
+          "description": "Type, 0..=25, catalog `booster_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "bottom": {
+          "description": "Bottom, -50..=50.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "direct_mix": {
+          "description": "Direct mix, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "drive": {
+          "description": "Drive, 0..=120.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "effect_level": {
+          "description": "Effect level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "on": {
+          "description": "On.",
+          "type": "boolean"
+        },
+        "solo_level": {
+          "description": "Solo level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "solo_sw": {
+          "description": "Solo.",
+          "type": "boolean"
+        },
+        "tone": {
+          "description": "Tone, -50..=50.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "on",
+        "booster_type",
+        "drive",
+        "bottom",
+        "tone",
+        "solo_sw",
+        "solo_level",
+        "effect_level",
+        "direct_mix"
+      ]
+    },
+    "Chain": {
+      "description": "`chain`.",
+      "type": "object",
+      "properties": {
+        "chain_pattern": {
+          "description": "Chain, 0..=6, catalog `chain_pattern`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "eq2_position": {
+          "description": "Position, 0..=1, catalog `eq2_position`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "eq_position": {
+          "description": "Position, 0..=1, catalog `eq2_position`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pedal_fx_position": {
+          "description": "Position, 0..=1, catalog `pedal_fx_position`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "send_return_position": {
+          "description": "Position, 0..=1, catalog `send_return_position`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "eq2_position",
+        "chain_pattern",
+        "send_return_position",
+        "eq_position",
+        "pedal_fx_position"
+      ]
+    },
+    "Chorus": {
+      "description": "`mod.chorus`.",
+      "type": "object",
+      "properties": {
+        "direct_mix": {
+          "description": "Direct mix, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "high_depth": {
+          "description": "High depth, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "high_level": {
+          "description": "High level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "high_predelay": {
+          "description": "High pre delay, 0..=80, catalog `low_predelay`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "high_rate": {
+          "description": "High rate, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "low_depth": {
+          "description": "Low depth, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "low_level": {
+          "description": "Low level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "low_predelay": {
+          "description": "Low pre delay, 0..=80, catalog `low_predelay`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "low_rate": {
+          "description": "Low rate, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "xoverf": {
+          "description": "Xover frequency, 0..=16, catalog `xoverf`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "xoverf",
+        "low_rate",
+        "low_depth",
+        "low_predelay",
+        "low_level",
+        "high_rate",
+        "high_depth",
+        "high_predelay",
+        "high_level",
+        "direct_mix"
+      ]
+    },
+    "Comp": {
+      "description": "`mod.comp`.",
+      "type": "object",
+      "properties": {
+        "attack": {
+          "description": "Attack, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "comp_type": {
+          "description": "Type, 0..=6, catalog `comp_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "level": {
+          "description": "Level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "sustain": {
+          "description": "Sustain, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "tone": {
+          "description": "Tone, -50..=50.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "comp_type",
+        "sustain",
+        "attack",
+        "tone",
+        "level"
+      ]
+    },
+    "Contour": {
+      "description": "`contour`.",
+      "type": "object",
+      "properties": {
+        "freq_shift": {
+          "description": "Freq shift, -50..=50.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "on": {
+          "description": "On.",
+          "type": "boolean"
+        },
+        "select": {
+          "description": "Contour select, 0..=2.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "on",
+        "select",
+        "freq_shift"
+      ]
+    },
+    "ContourSetting": {
+      "description": "`contour_1`.",
+      "type": "object",
+      "properties": {
+        "contour_type": {
+          "description": "Contour type, 0..=3, catalog `contour_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "freq_shift": {
+          "description": "Freq shift, -50..=50.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "contour_type",
+        "freq_shift"
+      ]
+    },
+    "Controls": {
+      "description": "`controls`.",
+      "type": "object",
+      "properties": {
+        "exp_pedal": {
+          "description": "Exp pedal function, 0..=9, catalog `pedal_function`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "fs1_ring": {
+          "description": "Fs1 ring function, 0..=2, catalog `fs1_function`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "fs1_tip": {
+          "description": "Fs1 tip function, 0..=2, catalog `fs1_function`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "fs2": {
+          "description": "Fs2 function, 7..=7.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "ga_fc_ex_exp1": {
+          "description": "GA-FC ex exp1 function, 0..=9, catalog `pedal_function`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "ga_fc_ex_exp2": {
+          "description": "GA-FC ex exp2 function, 0..=9, catalog `pedal_function`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "ga_fc_ex_exp3": {
+          "description": "GA-FC ex exp3 function, 0..=9, catalog `pedal_function`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "ga_fc_ex_fs1": {
+          "description": "GA-FC ex fs1 function, 0..=9, catalog `ga_fc_function`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "ga_fc_ex_fs2": {
+          "description": "GA-FC ex fs2 function, 0..=9, catalog `ga_fc_function`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "ga_fc_ex_fs3": {
+          "description": "GA-FC ex fs3function, 0..=9, catalog `ga_fc_function`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "ga_fc_exp1": {
+          "description": "GA-FC exp1function, 0..=9, catalog `pedal_function`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "ga_fc_exp2": {
+          "description": "GA-FC exp2function, 0..=9, catalog `pedal_function`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "ga_fc_exp3": {
+          "description": "GA-FC exp3 function, 0..=9, catalog `pedal_function`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "ga_fc_fs1": {
+          "description": "GA-FC fs1function, 0..=9, catalog `ga_fc_function`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "ga_fc_fs2": {
+          "description": "GA-FC fs2function, 0..=9, catalog `ga_fc_function`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "ga_fc_fs3": {
+          "description": "GA-FC fs3 function, 0..=9, catalog `ga_fc_function`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "fs2",
+        "exp_pedal",
+        "ga_fc_exp1",
+        "ga_fc_exp2",
+        "ga_fc_fs1",
+        "ga_fc_fs2",
+        "ga_fc_exp3",
+        "ga_fc_ex_exp1",
+        "ga_fc_ex_exp2",
+        "ga_fc_ex_exp3",
+        "ga_fc_fs3",
+        "ga_fc_ex_fs1",
+        "ga_fc_ex_fs2",
+        "ga_fc_ex_fs3",
+        "fs1_tip",
+        "fs1_ring"
+      ]
+    },
+    "Dc30": {
+      "description": "`mod.dc_30`.",
+      "type": "object",
+      "properties": {
+        "chorus_intensity": {
+          "description": "Chorus intensity, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "echo_intensity": {
+          "description": "Echo intensisty, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "echo_repeat_rate": {
+          "description": "Echo repeat rate, 40..=600.",
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "echo_volume": {
+          "description": "Echo volume, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "input_volume": {
+          "description": "Input volume, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "output": {
+          "description": "Output, 0..=1, catalog `output`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "selector": {
+          "description": "Select, 0..=1, catalog `selector`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "tone": {
+          "description": "Tone, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "selector",
+        "input_volume",
+        "chorus_intensity",
+        "echo_repeat_rate",
+        "echo_intensity",
+        "echo_volume",
+        "tone",
+        "output"
+      ]
+    },
+    "Delay": {
+      "description": "`delay`.",
+      "type": "object",
+      "properties": {
+        "delay_type": {
+          "description": "Type, 0..=10, catalog `delay_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "direct_mix": {
+          "description": "Direct mix, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "effect_level": {
+          "description": "Effect level, 0..=120.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "feedback": {
+          "description": "Feedback, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "high_cut": {
+          "description": "High cut, 0..=14, catalog `high_cut`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "mod_depth": {
+          "description": "Mod depth, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "mod_rate": {
+          "description": "Mod rate, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "on": {
+          "description": "On.",
+          "type": "boolean"
+        },
+        "taptime": {
+          "description": "Tap time, 0..=100 %.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "time": {
+          "description": "Time, 1..=2000 ms.",
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "vintage_effect_phase": {
+          "description": "Delay phase, 0..=1, catalog `vintage_feedback_phase`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "vintage_feedback_phase": {
+          "description": "Feedback phase, 0..=1, catalog `vintage_feedback_phase`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "vintage_filter": {
+          "description": "Filter.",
+          "type": "boolean"
+        },
+        "vintage_lpf": {
+          "description": "Range, 0..=1, catalog `vintage_lpf`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "vintage_mod_sw": {
+          "description": "Mod sw.",
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "on",
+        "delay_type",
+        "time",
+        "feedback",
+        "high_cut",
+        "effect_level",
+        "direct_mix",
+        "taptime",
+        "mod_rate",
+        "mod_depth",
+        "vintage_lpf",
+        "vintage_filter",
+        "vintage_feedback_phase",
+        "vintage_effect_phase",
+        "vintage_mod_sw"
+      ]
+    },
+    "Eq": {
+      "description": "`eq`.",
+      "type": "object",
+      "properties": {
+        "eq_low_cut": {
+          "description": "Low cut, 0..=17, catalog `low_cut`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "eq_type": {
+          "description": "Type, 0..=1, catalog `eq_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "geq_band1": {
+          "description": "31Hz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band10": {
+          "description": "16KHz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band2": {
+          "description": "62Hz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band3": {
+          "description": "125Hz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band4": {
+          "description": "250Hz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band5": {
+          "description": "500Hz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band6": {
+          "description": "1KHz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band7": {
+          "description": "2KHz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band8": {
+          "description": "4KHz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band9": {
+          "description": "8KHz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_level": {
+          "description": "Level, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "high_cut": {
+          "description": "High cut, 0..=14, catalog `high_cut`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "high_gain": {
+          "description": "High gain, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "highmid_freq": {
+          "description": "High-mid freq, 0..=27, catalog `eq_freq`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "highmid_gain": {
+          "description": "High-mid gain, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "highmid_q": {
+          "description": "High-mid q, 0..=5, catalog `eq_q`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "level": {
+          "description": "Level, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "low_gain": {
+          "description": "Low gain, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "lowmid_freq": {
+          "description": "Low-mid freq, 0..=27, catalog `eq_freq`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "lowmid_gain": {
+          "description": "Low-mid gain, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "lowmid_q": {
+          "description": "Low-mid q, 0..=5, catalog `eq_q`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "on": {
+          "description": "On.",
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "on",
+        "eq_type",
+        "eq_low_cut",
+        "low_gain",
+        "lowmid_freq",
+        "lowmid_q",
+        "lowmid_gain",
+        "highmid_freq",
+        "highmid_q",
+        "highmid_gain",
+        "high_gain",
+        "high_cut",
+        "level",
+        "geq_band1",
+        "geq_band2",
+        "geq_band3",
+        "geq_band4",
+        "geq_band5",
+        "geq_band6",
+        "geq_band7",
+        "geq_band8",
+        "geq_band9",
+        "geq_band10",
+        "geq_level"
+      ]
+    },
+    "Flanger": {
+      "description": "`mod.flanger`.",
+      "type": "object",
+      "properties": {
+        "depth": {
+          "description": "Depth, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "direct_mix": {
+          "description": "Direct mix, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "effect_level": {
+          "description": "Effect level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "flanger_low_cut": {
+          "description": "Low cut, 0..=10, catalog `flanger_low_cut`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "manual": {
+          "description": "Manual, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "rate": {
+          "description": "Rate, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "resonance": {
+          "description": "Resonance, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "rate",
+        "depth",
+        "manual",
+        "resonance",
+        "flanger_low_cut",
+        "effect_level",
+        "direct_mix"
+      ]
+    },
+    "Flanger117e": {
+      "description": "`mod.flanger_117e`.",
+      "type": "object",
+      "properties": {
+        "manual": {
+          "description": "Manual, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "regen": {
+          "description": "Regen., 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "speed": {
+          "description": "Speed, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "width": {
+          "description": "Width, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "manual",
+        "width",
+        "speed",
+        "regen"
+      ]
+    },
+    "FxSlot": {
+      "description": "`mod`.",
+      "type": "object",
+      "properties": {
+        "ac_guitar_sim": {
+          "$ref": "#/$defs/AcGuitarSim"
+        },
+        "ac_processor": {
+          "$ref": "#/$defs/AcProcessor"
+        },
+        "auto_wah": {
+          "$ref": "#/$defs/AutoWah"
+        },
+        "chorus": {
+          "$ref": "#/$defs/Chorus"
+        },
+        "comp": {
+          "$ref": "#/$defs/Comp"
+        },
+        "dc_30": {
+          "$ref": "#/$defs/Dc30"
+        },
+        "flanger": {
+          "$ref": "#/$defs/Flanger"
+        },
+        "flanger_117e": {
+          "$ref": "#/$defs/Flanger117e"
+        },
+        "fx_type": {
+          "description": "Type, 0..=40, catalog `fx_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "graphic_eq": {
+          "$ref": "#/$defs/GraphicEq"
+        },
+        "guitar_sim": {
+          "$ref": "#/$defs/GuitarSim"
+        },
+        "harmonist": {
+          "$ref": "#/$defs/Harmonist"
+        },
+        "heavy_octave": {
+          "$ref": "#/$defs/HeavyOctave"
+        },
+        "humanizer": {
+          "$ref": "#/$defs/Humanizer"
+        },
+        "limiter": {
+          "$ref": "#/$defs/Limiter"
+        },
+        "octave": {
+          "$ref": "#/$defs/Octave"
+        },
+        "on": {
+          "description": "On.",
+          "type": "boolean"
+        },
+        "parametric_eq": {
+          "$ref": "#/$defs/ParametricEq"
+        },
+        "pedal_bend": {
+          "$ref": "#/$defs/PedalBend"
+        },
+        "pedal_wah": {
+          "$ref": "#/$defs/PedalWah"
+        },
+        "phaser": {
+          "$ref": "#/$defs/Phaser"
+        },
+        "phaser_90e": {
+          "$ref": "#/$defs/Phaser90e"
+        },
+        "pitch_shifter": {
+          "$ref": "#/$defs/PitchShifter"
+        },
+        "ring_mod": {
+          "$ref": "#/$defs/RingMod"
+        },
+        "rotary": {
+          "$ref": "#/$defs/Rotary"
+        },
+        "slicer": {
+          "$ref": "#/$defs/Slicer"
+        },
+        "slow_gear": {
+          "$ref": "#/$defs/SlowGear"
+        },
+        "t_wah": {
+          "$ref": "#/$defs/TWah"
+        },
+        "tremolo": {
+          "$ref": "#/$defs/Tremolo"
+        },
+        "uni_v": {
+          "$ref": "#/$defs/UniV"
+        },
+        "vibrato": {
+          "$ref": "#/$defs/UniV"
+        },
+        "wah_95e": {
+          "$ref": "#/$defs/Wah95e"
+        },
+        "wave_synth": {
+          "$ref": "#/$defs/WaveSynth"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "on",
+        "fx_type",
+        "t_wah",
+        "auto_wah",
+        "pedal_wah",
+        "comp",
+        "limiter",
+        "graphic_eq",
+        "parametric_eq",
+        "guitar_sim",
+        "slow_gear",
+        "wave_synth",
+        "octave",
+        "pitch_shifter",
+        "harmonist",
+        "ac_processor",
+        "phaser",
+        "flanger",
+        "tremolo",
+        "rotary",
+        "uni_v",
+        "slicer",
+        "vibrato",
+        "ring_mod",
+        "humanizer",
+        "chorus",
+        "ac_guitar_sim",
+        "phaser_90e",
+        "flanger_117e",
+        "wah_95e",
+        "dc_30",
+        "heavy_octave",
+        "pedal_bend"
+      ]
+    },
+    "GraphicEq": {
+      "description": "`mod.graphic_eq`.",
+      "type": "object",
+      "properties": {
+        "band1": {
+          "description": "31Hz, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "band10": {
+          "description": "16kHz, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "band2": {
+          "description": "62Hz, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "band3": {
+          "description": "125Hz, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "band4": {
+          "description": "250Hz, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "band5": {
+          "description": "500Hz, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "band6": {
+          "description": "1kHz, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "band7": {
+          "description": "2kHz, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "band8": {
+          "description": "4kHz, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "band9": {
+          "description": "8kHz, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "level": {
+          "description": "Level, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "band1",
+        "band2",
+        "band3",
+        "band4",
+        "band5",
+        "band6",
+        "band7",
+        "band8",
+        "band9",
+        "band10",
+        "level"
+      ]
+    },
+    "GuitarSim": {
+      "description": "`mod.guitar_sim`.",
+      "type": "object",
+      "properties": {
+        "body": {
+          "description": "Body, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "guitar_sim_type": {
+          "description": "Type, 0..=7, catalog `guitar_sim_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "high": {
+          "description": "High, -50..=50.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "level": {
+          "description": "Level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "low": {
+          "description": "Low, -50..=50.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "guitar_sim_type",
+        "low",
+        "high",
+        "level",
+        "body"
+      ]
+    },
+    "Harmonist": {
+      "description": "`mod.harmonist`.",
+      "type": "object",
+      "properties": {
+        "direct_mix": {
+          "description": "Direct mix, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "feedback": {
+          "description": "HR1:feedback, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "harmony1": {
+          "description": "HR1:harmony, 0..=29, catalog `harmony1`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "harmony2": {
+          "description": "HR2:harmony, 0..=29, catalog `harmony1`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "level1": {
+          "description": "HR1:level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "level2": {
+          "description": "HR2:level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "predelay1": {
+          "description": "HR1:pre delay, 0..=300 ms.",
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "predelay2": {
+          "description": "HR2:predelay, 0..=300 ms.",
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "v1_harm_1": {
+          "description": "HR1:c, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "v1_harm_10": {
+          "description": "HR1:a, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "v1_harm_11": {
+          "description": "HR1:Bb, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "v1_harm_12": {
+          "description": "HR1:b, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "v1_harm_2": {
+          "description": "HR1:Db, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "v1_harm_3": {
+          "description": "HR1:d, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "v1_harm_4": {
+          "description": "HR1:Eb, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "v1_harm_5": {
+          "description": "HR1:e, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "v1_harm_6": {
+          "description": "HR1:f, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "v1_harm_7": {
+          "description": "HR1:f#, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "v1_harm_8": {
+          "description": "HR1:g, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "v1_harm_9": {
+          "description": "HR1:Ab, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "v2_harm_1": {
+          "description": "HR2:c, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "v2_harm_10": {
+          "description": "HR2:a, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "v2_harm_11": {
+          "description": "HR2:Bb, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "v2_harm_12": {
+          "description": "HR2:b, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "v2_harm_2": {
+          "description": "HR2:Db, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "v2_harm_3": {
+          "description": "HR2:d, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "v2_harm_4": {
+          "description": "HR2:Eb, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "v2_harm_5": {
+          "description": "HR2:e, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "v2_harm_6": {
+          "description": "HR2:f, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "v2_harm_7": {
+          "description": "HR2:f#, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "v2_harm_8": {
+          "description": "HR2:g, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "v2_harm_9": {
+          "description": "HR2:Ab, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "voice": {
+          "description": "Voice, 0..=1, catalog `voice`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "voice",
+        "harmony1",
+        "predelay1",
+        "level1",
+        "harmony2",
+        "predelay2",
+        "level2",
+        "feedback",
+        "direct_mix",
+        "v1_harm_1",
+        "v1_harm_2",
+        "v1_harm_3",
+        "v1_harm_4",
+        "v1_harm_5",
+        "v1_harm_6",
+        "v1_harm_7",
+        "v1_harm_8",
+        "v1_harm_9",
+        "v1_harm_10",
+        "v1_harm_11",
+        "v1_harm_12",
+        "v2_harm_1",
+        "v2_harm_2",
+        "v2_harm_3",
+        "v2_harm_4",
+        "v2_harm_5",
+        "v2_harm_6",
+        "v2_harm_7",
+        "v2_harm_8",
+        "v2_harm_9",
+        "v2_harm_10",
+        "v2_harm_11",
+        "v2_harm_12"
+      ]
+    },
+    "HeavyOctave": {
+      "description": "`mod.heavy_octave`.",
+      "type": "object",
+      "properties": {
+        "1oct_level": {
+          "description": "1oct level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "2oct_level": {
+          "description": "2oct level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "direct_mix": {
+          "description": "Direct mix, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "1oct_level",
+        "2oct_level",
+        "direct_mix"
+      ]
+    },
+    "Humanizer": {
+      "description": "`mod.humanizer`.",
+      "type": "object",
+      "properties": {
+        "depth": {
+          "description": "Depth, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "humanizer_mode": {
+          "description": "Mode, 0..=1, catalog `humanizer_mode`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "level": {
+          "description": "Level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "manual": {
+          "description": "Manual, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "rate": {
+          "description": "Rate, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "sens": {
+          "description": "Sens, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "vowel1": {
+          "description": "Vowel1, 0..=4, catalog `vowel1`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "vowel2": {
+          "description": "Vowel2, 0..=4, catalog `vowel1`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "humanizer_mode",
+        "vowel1",
+        "vowel2",
+        "sens",
+        "rate",
+        "depth",
+        "manual",
+        "level"
+      ]
+    },
+    "KnobAssign": {
+      "description": "`assign.knob`.",
+      "type": "object",
+      "properties": {
+        "ac_guitar_sim": {
+          "description": "Ac.guitar sim, 0..=4.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "ac_processor": {
+          "description": "Ac.processor, 0..=6.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "auto_wah": {
+          "description": "Auto wah, 0..=6.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "booster": {
+          "description": "Booster, 0..=7.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "chorus": {
+          "description": "Chorus, 0..=10.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "comp": {
+          "description": "Comp, 0..=4.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "dc30": {
+          "description": "Dc-30, 0..=6.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "delay": {
+          "description": "Delay, 0..=8.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "evh_flanger": {
+          "description": "Flanger 117e, 0..=4.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "evh_phaser": {
+          "description": "Phase 90e, 0..=1.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "evh_wah": {
+          "description": "Wah 95e, 0..=5.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "flanger": {
+          "description": "Flanger, 0..=7.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "geq": {
+          "description": "GEQ, 0..=11.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "guitar_sim": {
+          "description": "Guitar sim, 0..=4.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "harmonist": {
+          "description": "Harmonist, 0..=9.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "heavy_oct": {
+          "description": "Heavy oct, 0..=3.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "humanizer": {
+          "description": "Humanizer, 0..=5.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "limiter": {
+          "description": "Limiter, 0..=5.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "octave": {
+          "description": "Octave, 0..=2.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pedal_bend": {
+          "description": "Pedal bend, 0..=4.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pedal_wah": {
+          "description": "Pedal wah, 0..=5.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "peq": {
+          "description": "PEQ, 0..=11.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "phaser": {
+          "description": "Phaser, 0..=7.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pitch_shifter": {
+          "description": "Pitch shifter, 0..=10.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "reverb": {
+          "description": "Reverb, 0..=7.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "ring_mod": {
+          "description": "Ring mod, 0..=3.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "rotary": {
+          "description": "Rotary, 0..=3.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "slicer": {
+          "description": "Slicer, 0..=4.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "slow_gear": {
+          "description": "Slow gear, 0..=3.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "t_wah": {
+          "description": "T.wah, 0..=5.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "tremolo": {
+          "description": "Tremolo, 0..=4.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "uni_v": {
+          "description": "Uni-v, 0..=3.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "vibrato": {
+          "description": "Vibrato, 0..=3.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "wave_synth": {
+          "description": "Wave synth, 0..=7.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "booster",
+        "delay",
+        "reverb",
+        "chorus",
+        "flanger",
+        "phaser",
+        "uni_v",
+        "tremolo",
+        "vibrato",
+        "rotary",
+        "ring_mod",
+        "slow_gear",
+        "slicer",
+        "comp",
+        "limiter",
+        "t_wah",
+        "auto_wah",
+        "pedal_wah",
+        "geq",
+        "peq",
+        "guitar_sim",
+        "ac_guitar_sim",
+        "ac_processor",
+        "wave_synth",
+        "octave",
+        "pitch_shifter",
+        "harmonist",
+        "humanizer",
+        "evh_phaser",
+        "evh_flanger",
+        "evh_wah",
+        "dc30",
+        "heavy_oct",
+        "pedal_bend"
+      ]
+    },
+    "Limiter": {
+      "description": "`mod.limiter`.",
+      "type": "object",
+      "properties": {
+        "attack": {
+          "description": "Attack, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "level": {
+          "description": "Level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "limiter_type": {
+          "description": "Type, 0..=2, catalog `limiter_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "ratio": {
+          "description": "Ratio, 0..=17, catalog `ratio`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "release": {
+          "description": "Release, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "threshold": {
+          "description": "Threshold, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "limiter_type",
+        "attack",
+        "threshold",
+        "ratio",
+        "release",
+        "level"
+      ]
+    },
+    "NoiseSuppressor": {
+      "description": "`noise_suppressor`.",
+      "type": "object",
+      "properties": {
+        "on": {
+          "description": "On.",
+          "type": "boolean"
+        },
+        "release": {
+          "description": "Release, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "threshold": {
+          "description": "Threshold, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "on",
+        "threshold",
+        "release"
+      ]
+    },
+    "Octave": {
+      "description": "`mod.octave`.",
+      "type": "object",
+      "properties": {
+        "direct_mix": {
+          "description": "Direct mix, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "level": {
+          "description": "Effect level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "range": {
+          "description": "Range, 0..=3, catalog `range`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "range",
+        "level",
+        "direct_mix"
+      ]
+    },
+    "Panel": {
+      "description": "`panel`.",
+      "type": "object",
+      "properties": {
+        "amp_type": {
+          "description": "Type, 0..=4, catalog `amp_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "amp_variation": {
+          "description": "Variation.",
+          "type": "boolean"
+        },
+        "bass": {
+          "description": "Bass, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "booster": {
+          "description": "Booster, -1..=100.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "booster_led": {
+          "description": "Booster, 0..=3, catalog `led`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "delay": {
+          "description": "Delay, -1..=100.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "delay_led": {
+          "description": "Delay, 0..=3, catalog `led`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "fx": {
+          "description": "FX, -1..=100.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "fx_led": {
+          "description": "FX, 0..=3, catalog `led`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "gain": {
+          "description": "Gain, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "middle": {
+          "description": "Middle, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "mod": {
+          "description": "Mod, -1..=100.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "mod_led": {
+          "description": "Mod, 0..=3, catalog `led`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "presence": {
+          "description": "Presence, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "reverb": {
+          "description": "Reverb, -1..=100.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "reverb_led": {
+          "description": "Reverb, 0..=3, catalog `led`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "treble": {
+          "description": "Treble, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "volume": {
+          "description": "Volume, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "amp_type",
+        "gain",
+        "volume",
+        "bass",
+        "middle",
+        "treble",
+        "presence",
+        "booster",
+        "mod",
+        "fx",
+        "delay",
+        "reverb",
+        "amp_variation",
+        "booster_led",
+        "mod_led",
+        "fx_led",
+        "delay_led",
+        "reverb_led"
+      ]
+    },
+    "ParametricEq": {
+      "description": "`mod.parametric_eq`.",
+      "type": "object",
+      "properties": {
+        "high_cut": {
+          "description": "High cut, 0..=14, catalog `high_cut`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "high_gain": {
+          "description": "High gain, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "highmid_freq": {
+          "description": "High-mid freq, 0..=27, catalog `eq_freq`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "highmid_gain": {
+          "description": "High-mid gain, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "highmid_q": {
+          "description": "High-mid q, 0..=5, catalog `eq_q`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "level": {
+          "description": "Level, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "low_gain": {
+          "description": "Low gain, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "lowmid_freq": {
+          "description": "Low-mid freq, 0..=27, catalog `eq_freq`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "lowmid_gain": {
+          "description": "Low-mid gain, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "lowmid_q": {
+          "description": "Low-mid q, 0..=5, catalog `eq_q`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "parametric_eq_low_cut": {
+          "description": "Low cut, 0..=17, catalog `low_cut`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "parametric_eq_low_cut",
+        "low_gain",
+        "lowmid_freq",
+        "lowmid_q",
+        "lowmid_gain",
+        "highmid_freq",
+        "highmid_q",
+        "highmid_gain",
+        "high_gain",
+        "high_cut",
+        "level"
+      ]
+    },
+    "PatchReserved": {
+      "description": "Bytes of each block that no named parameter covers (padding and\nparameters BTS does not name), as hex. Kept so a dump re-encodes\nbyte-exact; an empty string writes BTS's initial values.",
+      "type": "object",
+      "properties": {
+        "delay_1": {
+          "type": "string"
+        },
+        "delay_2": {
+          "type": "string"
+        },
+        "fx_1": {
+          "type": "string"
+        },
+        "fx_2": {
+          "type": "string"
+        },
+        "patch_0": {
+          "type": "string"
+        },
+        "patch_1": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PedalBend": {
+      "description": "`mod.pedal_bend`.",
+      "type": "object",
+      "properties": {
+        "direct_mix": {
+          "description": "Direct mix, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "effect_level": {
+          "description": "Effect level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pedal_position": {
+          "description": "Pedal pos, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pitch_max": {
+          "description": "Pitch, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "pitch_max",
+        "pedal_position",
+        "effect_level",
+        "direct_mix"
+      ]
+    },
+    "PedalFx": {
+      "description": "`pedal_fx`.",
+      "type": "object",
+      "properties": {
+        "evh95_d_level": {
+          "description": "Direct mix, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "evh95_e_level": {
+          "description": "Effect level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "evh95_max": {
+          "description": "Pedal max, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "evh95_min": {
+          "description": "Pedal min, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "evh95_pos": {
+          "description": "Pedal pos, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "foot_volume": {
+          "description": "Foot volume, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "on": {
+          "description": "On.",
+          "type": "boolean"
+        },
+        "pedal_bend_direct_mix": {
+          "description": "Direct mix, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pedal_bend_effect_level": {
+          "description": "Effect level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pedal_bend_pedal_position": {
+          "description": "Pedal pos, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pedal_bend_pitch_max": {
+          "description": "Pitch, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "pedal_fx_type": {
+          "description": "Type, 0..=2, catalog `pedal_fx_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "wah_direct_mix": {
+          "description": "Direct mix, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "wah_effect_level": {
+          "description": "Effect level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "wah_pedal_max": {
+          "description": "Pedal max, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "wah_pedal_min": {
+          "description": "Pedal min, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "wah_pedal_position": {
+          "description": "Pedal pos, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "wah_type": {
+          "description": "Type, 0..=5, catalog `pedal_wah_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "on",
+        "pedal_fx_type",
+        "wah_type",
+        "wah_pedal_position",
+        "wah_pedal_min",
+        "wah_pedal_max",
+        "wah_effect_level",
+        "wah_direct_mix",
+        "pedal_bend_pitch_max",
+        "pedal_bend_pedal_position",
+        "pedal_bend_effect_level",
+        "pedal_bend_direct_mix",
+        "evh95_pos",
+        "evh95_min",
+        "evh95_max",
+        "evh95_e_level",
+        "evh95_d_level",
+        "foot_volume"
+      ]
+    },
+    "PedalRange": {
+      "description": "`assign.exp_pedal_range`.",
+      "type": "object",
+      "properties": {
+        "ac_guitar_sim_max": {
+          "description": "Ac.guitar sim max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "ac_guitar_sim_min": {
+          "description": "Ac.guitar sim min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "ac_processor_max": {
+          "description": "Ac.processor max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "ac_processor_min": {
+          "description": "Ac.processor min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "auto_wah_max": {
+          "description": "Auto wah max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "auto_wah_min": {
+          "description": "Auto wah min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "booster_max": {
+          "description": "Booster max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "booster_min": {
+          "description": "Booster min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "chorus_max": {
+          "description": "Chorus max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "chorus_min": {
+          "description": "Chorus min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "comp_max": {
+          "description": "Comp max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "comp_min": {
+          "description": "Comp min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "dc30_max": {
+          "description": "Dc-30 max, 0..=600.",
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "dc30_min": {
+          "description": "Dc-30 min, 0..=600.",
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "delay_max": {
+          "description": "Delay max, 0..=2000.",
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "delay_min": {
+          "description": "Delay min, 0..=2000.",
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "evh_flanger_max": {
+          "description": "Flanger 117e max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "evh_flanger_min": {
+          "description": "Flanger 117e min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "evh_phaser_max": {
+          "description": "Phaser 90e max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "evh_phaser_min": {
+          "description": "Phaser 90e min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "evh_wah_max": {
+          "description": "Wah 95e max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "evh_wah_min": {
+          "description": "Wah 95e min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "flanger_max": {
+          "description": "Flanger max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "flanger_min": {
+          "description": "Flanger min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "geq_max": {
+          "description": "GEQ max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "geq_min": {
+          "description": "GEQ min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "guitar_sim_max": {
+          "description": "Guitar sim max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "guitar_sim_min": {
+          "description": "Guitar sim min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "harmonist_max": {
+          "description": "Harmonist max, 0..=300.",
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "harmonist_min": {
+          "description": "Harmonist min, 0..=300.",
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "heavy_oct_max": {
+          "description": "Heavy octave max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "heavy_oct_min": {
+          "description": "Heavy octave min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "humanizer_max": {
+          "description": "Humanizer max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "humanizer_min": {
+          "description": "Humanizer min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "limiter_max": {
+          "description": "Limiter max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "limiter_min": {
+          "description": "Limiter min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "octave_max": {
+          "description": "Octave max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "octave_min": {
+          "description": "Octave min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pedal_bend_max": {
+          "description": "Max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pedal_bend_min": {
+          "description": "Min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pedal_wah_max": {
+          "description": "Pedal wah max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pedal_wah_min": {
+          "description": "Pedal wah min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "peq_max": {
+          "description": "PEQ max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "peq_min": {
+          "description": "PEQ min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "phaser_max": {
+          "description": "Phaser max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "phaser_min": {
+          "description": "Phaser min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pitch_shifter_max": {
+          "description": "Pitch shifter max, 0..=300.",
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "pitch_shifter_min": {
+          "description": "Pitch shifter min, 0..=300.",
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "reverb_max": {
+          "description": "Reverb max, 0..=500.",
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "reverb_min": {
+          "description": "Reverb min, 0..=500.",
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "ring_mod_max": {
+          "description": "Ring mod max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "ring_mod_min": {
+          "description": "Ring mod min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "rotary_max": {
+          "description": "Rotary max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "rotary_min": {
+          "description": "Rotary min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "slicer_max": {
+          "description": "Slicer max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "slicer_min": {
+          "description": "Slicer min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "slow_gear_max": {
+          "description": "Slow gear max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "slow_gear_min": {
+          "description": "Slow gear min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "t_wah_max": {
+          "description": "T.wah max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "t_wah_min": {
+          "description": "T.wah min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "tremolo_max": {
+          "description": "Tremolo max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "tremolo_min": {
+          "description": "Tremolo min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "uni_v_max": {
+          "description": "Uni-v max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "uni_v_min": {
+          "description": "Uni-v min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "vibrato_max": {
+          "description": "Vibrato max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "vibrato_min": {
+          "description": "Vibrato min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "wave_synth_max": {
+          "description": "Wave synth max, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "wave_synth_min": {
+          "description": "Wave synth min, 0..=127.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "booster_min",
+        "booster_max",
+        "delay_min",
+        "delay_max",
+        "reverb_min",
+        "reverb_max",
+        "chorus_min",
+        "chorus_max",
+        "flanger_min",
+        "flanger_max",
+        "phaser_min",
+        "phaser_max",
+        "uni_v_min",
+        "uni_v_max",
+        "tremolo_min",
+        "tremolo_max",
+        "vibrato_min",
+        "vibrato_max",
+        "rotary_min",
+        "rotary_max",
+        "ring_mod_min",
+        "ring_mod_max",
+        "slow_gear_min",
+        "slow_gear_max",
+        "slicer_min",
+        "slicer_max",
+        "comp_min",
+        "comp_max",
+        "limiter_min",
+        "limiter_max",
+        "t_wah_min",
+        "t_wah_max",
+        "auto_wah_min",
+        "auto_wah_max",
+        "pedal_wah_min",
+        "pedal_wah_max",
+        "geq_min",
+        "geq_max",
+        "peq_min",
+        "peq_max",
+        "guitar_sim_min",
+        "guitar_sim_max",
+        "ac_guitar_sim_min",
+        "ac_guitar_sim_max",
+        "ac_processor_min",
+        "ac_processor_max",
+        "wave_synth_min",
+        "wave_synth_max",
+        "octave_min",
+        "octave_max",
+        "pitch_shifter_min",
+        "pitch_shifter_max",
+        "harmonist_min",
+        "harmonist_max",
+        "humanizer_min",
+        "humanizer_max",
+        "evh_phaser_min",
+        "evh_phaser_max",
+        "evh_flanger_min",
+        "evh_flanger_max",
+        "evh_wah_min",
+        "evh_wah_max",
+        "dc30_min",
+        "dc30_max",
+        "heavy_oct_min",
+        "heavy_oct_max",
+        "pedal_bend_min",
+        "pedal_bend_max"
+      ]
+    },
+    "PedalWah": {
+      "description": "`mod.pedal_wah`.",
+      "type": "object",
+      "properties": {
+        "direct_mix": {
+          "description": "Direct mix, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "effect_level": {
+          "description": "Effect level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "max": {
+          "description": "Pedal max, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "min": {
+          "description": "Pedal min, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pdlpos": {
+          "description": "Pedal pos, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pedal_wah_type": {
+          "description": "Type, 0..=5, catalog `pedal_wah_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "pedal_wah_type",
+        "pdlpos",
+        "min",
+        "max",
+        "effect_level",
+        "direct_mix"
+      ]
+    },
+    "Phaser": {
+      "description": "`mod.phaser`.",
+      "type": "object",
+      "properties": {
+        "depth": {
+          "description": "Depth, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "direct_mix": {
+          "description": "Direct mix, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "effect_level": {
+          "description": "Effect level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "manual": {
+          "description": "Manual, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "phaser_type": {
+          "description": "Type, 0..=3, catalog `phaser_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "rate": {
+          "description": "Rate, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "resonance": {
+          "description": "Resonance, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "steprate": {
+          "description": "Step rate, -1..=100, catalog `steprate`.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "phaser_type",
+        "rate",
+        "depth",
+        "manual",
+        "resonance",
+        "steprate",
+        "effect_level",
+        "direct_mix"
+      ]
+    },
+    "Phaser90e": {
+      "description": "`mod.phaser_90e`.",
+      "type": "object",
+      "properties": {
+        "script": {
+          "description": "Script.",
+          "type": "boolean"
+        },
+        "speed": {
+          "description": "Speed, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "script",
+        "speed"
+      ]
+    },
+    "PitchShifter": {
+      "description": "`mod.pitch_shifter`.",
+      "type": "object",
+      "properties": {
+        "direct_mix": {
+          "description": "Direct mix, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "feedback": {
+          "description": "PS1:feedback, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "fine1": {
+          "description": "PS1:fine, -50..=50.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "fine2": {
+          "description": "PS2:fine, -50..=50.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "level1": {
+          "description": "PS1:level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "level2": {
+          "description": "PS2:level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "mode1": {
+          "description": "PS1:mode, 0..=3, catalog `mode1`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "mode2": {
+          "description": "PS2:mode, 0..=3, catalog `mode1`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pitch1": {
+          "description": "PS1:pitch, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "pitch2": {
+          "description": "PS2:pitch, -24..=24.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "predelay1": {
+          "description": "PS1:pre delay, 0..=300 ms.",
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "predelay2": {
+          "description": "PS2:pre delay, 0..=300 ms.",
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "voice": {
+          "description": "Voice, 0..=1, catalog `voice`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "voice",
+        "mode1",
+        "pitch1",
+        "fine1",
+        "predelay1",
+        "level1",
+        "mode2",
+        "pitch2",
+        "fine2",
+        "predelay2",
+        "level2",
+        "feedback",
+        "direct_mix"
+      ]
+    },
+    "Reverb": {
+      "description": "`reverb`.",
+      "type": "object",
+      "properties": {
+        "density": {
+          "description": "Density, 0..=10.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "direct_mix": {
+          "description": "Direct mix, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "effect_level": {
+          "description": "Effect level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "high_cut": {
+          "description": "High cut, 0..=14, catalog `high_cut`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "on": {
+          "description": "On.",
+          "type": "boolean"
+        },
+        "predelay": {
+          "description": "Pre delay, 0..=500.",
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "reverb_low_cut": {
+          "description": "Low cut, 0..=17, catalog `low_cut`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "reverb_time": {
+          "description": "Reverb time, 1..=100, catalog `reverb_time`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "reverb_type": {
+          "description": "Type, 0..=6, catalog `reverb_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "spring_color": {
+          "description": "Spring color, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "on",
+        "reverb_type",
+        "reverb_time",
+        "predelay",
+        "reverb_low_cut",
+        "high_cut",
+        "density",
+        "effect_level",
+        "direct_mix",
+        "spring_color"
+      ]
+    },
+    "RingMod": {
+      "description": "`mod.ring_mod`.",
+      "type": "object",
+      "properties": {
+        "direct_mix": {
+          "description": "Direct mix, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "effect_level": {
+          "description": "Effect level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "freq": {
+          "description": "Frequency, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "ring_mod_mode": {
+          "description": "Mode, 0..=1, catalog `ring_mod_mode`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "ring_mod_mode",
+        "freq",
+        "effect_level",
+        "direct_mix"
+      ]
+    },
+    "Rotary": {
+      "description": "`mod.rotary`.",
+      "type": "object",
+      "properties": {
+        "depth": {
+          "description": "Depth, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "level": {
+          "description": "Level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "rate_fast": {
+          "description": "Rate, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "rate_fast",
+        "depth",
+        "level"
+      ]
+    },
+    "SendReturn": {
+      "description": "`send_return`.",
+      "type": "object",
+      "properties": {
+        "on": {
+          "description": "On.",
+          "type": "boolean"
+        },
+        "return_level": {
+          "description": "Return level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "send_level": {
+          "description": "Send level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "send_return_mode": {
+          "description": "Mode, 0..=1, catalog `send_return_mode`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "on",
+        "send_return_mode",
+        "send_level",
+        "return_level"
+      ]
+    },
+    "Slicer": {
+      "description": "`mod.slicer`.",
+      "type": "object",
+      "properties": {
+        "direct_mix": {
+          "description": "Direct mix, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "effect_level": {
+          "description": "Effect level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "rate": {
+          "description": "Rate, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "slicer_pattern": {
+          "description": "Pattern, 0..=19, catalog `slicer_pattern`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "trigsens": {
+          "description": "Trigger sens, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "slicer_pattern",
+        "rate",
+        "trigsens",
+        "effect_level",
+        "direct_mix"
+      ]
+    },
+    "SlowGear": {
+      "description": "`mod.slow_gear`.",
+      "type": "object",
+      "properties": {
+        "level": {
+          "description": "Level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "risetime": {
+          "description": "Rise time, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "sens": {
+          "description": "Sens, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "sens",
+        "risetime",
+        "level"
+      ]
+    },
+    "Solo": {
+      "description": "`solo`.",
+      "type": "object",
+      "properties": {
+        "level": {
+          "description": "Level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "on": {
+          "description": "On.",
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "on",
+        "level"
+      ]
+    },
+    "SoloDelay": {
+      "description": "`solo_delay`.",
+      "type": "object",
+      "properties": {
+        "carryover": {
+          "description": "Solo delay carryover.",
+          "type": "boolean"
+        },
+        "direct_mix": {
+          "description": "Solo delay direct level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "effect_level": {
+          "description": "Solo delay effect level, 0..=120.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "feedback": {
+          "description": "Solo delay feedback, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "filter": {
+          "description": "Solo delay filter, 0..=2, catalog `filter`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "high_cut": {
+          "description": "Solo delay high cut, 0..=14, catalog `high_cut`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "mod_depth": {
+          "description": "Solo delay mod depth, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "mod_rate": {
+          "description": "Solo delay mod rate, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "mod_sw": {
+          "description": "Solo delay mod sw.",
+          "type": "boolean"
+        },
+        "on": {
+          "description": "On.",
+          "type": "boolean"
+        },
+        "time": {
+          "description": "Time, 1..=2000.",
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "on",
+        "carryover",
+        "time",
+        "feedback",
+        "effect_level",
+        "direct_mix",
+        "filter",
+        "high_cut",
+        "mod_sw",
+        "mod_rate",
+        "mod_depth"
+      ]
+    },
+    "SoloEq": {
+      "description": "`solo_eq`.",
+      "type": "object",
+      "properties": {
+        "high_cut": {
+          "description": "Solo eq high cut, 0..=14, catalog `high_cut`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "high_gain": {
+          "description": "Solo eq high gain, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "level": {
+          "description": "Solo eq level, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "low_gain": {
+          "description": "Solo eq low gain, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "mid_freq": {
+          "description": "Solo eq mid freq, 0..=27, catalog `eq_freq`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "mid_gain": {
+          "description": "Solo eq mid gain, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "mid_q": {
+          "description": "Solo eq mid q, 0..=5, catalog `eq_q`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "on": {
+          "description": "On.",
+          "type": "boolean"
+        },
+        "position": {
+          "description": "Solo eq position, 0..=1, catalog `eq2_position`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "solo_eq_low_cut": {
+          "description": "Solo eq low cut, 0..=17, catalog `low_cut`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "position",
+        "on",
+        "solo_eq_low_cut",
+        "low_gain",
+        "mid_freq",
+        "mid_q",
+        "mid_gain",
+        "high_gain",
+        "high_cut",
+        "level"
+      ]
+    },
+    "TWah": {
+      "description": "`mod.t_wah`.",
+      "type": "object",
+      "properties": {
+        "direct_mix": {
+          "description": "Direct mix, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "freq": {
+          "description": "Freq, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "level": {
+          "description": "Effect level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "peak": {
+          "description": "Peak, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "polarity": {
+          "description": "Polarity, 0..=1, catalog `polarity`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "sens": {
+          "description": "Sens, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "t_wah_mode": {
+          "description": "Mode, 0..=1, catalog `t_wah_mode`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "t_wah_mode",
+        "polarity",
+        "sens",
+        "freq",
+        "peak",
+        "direct_mix",
+        "level"
+      ]
+    },
+    "Tremolo": {
+      "description": "`mod.tremolo`.",
+      "type": "object",
+      "properties": {
+        "depth": {
+          "description": "Depth, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "level": {
+          "description": "Level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "rate": {
+          "description": "Rate, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "waveshape": {
+          "description": "Wave shape, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "waveshape",
+        "rate",
+        "depth",
+        "level"
+      ]
+    },
+    "UniV": {
+      "description": "`mod.uni_v`.",
+      "type": "object",
+      "properties": {
+        "depth": {
+          "description": "Depth, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "level": {
+          "description": "Level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "rate": {
+          "description": "Rate, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "rate",
+        "depth",
+        "level"
+      ]
+    },
+    "Variations": {
+      "description": "`variations`.",
+      "type": "object",
+      "properties": {
+        "boost_selected": {
+          "description": "boost selected, 0..=2, catalog `variation`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "booster_green": {
+          "description": "Booster grn, 0..=25, catalog `booster_variation`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "booster_red": {
+          "description": "Booster red, 0..=25, catalog `booster_variation`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "booster_yellow": {
+          "description": "Booster ylw, 0..=25, catalog `booster_variation`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "delay2_green": {
+          "description": "Delay2 grn, 0..=10, catalog `delay_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "delay2_red": {
+          "description": "Delay2 red, 0..=10, catalog `delay_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "delay2_yellow": {
+          "description": "Delay2 ylw, 0..=10, catalog `delay_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "delay_green": {
+          "description": "Delay grn, 0..=10, catalog `delay_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "delay_red": {
+          "description": "Delay red, 0..=10, catalog `delay_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "delay_selected": {
+          "description": "delay selected, 0..=2, catalog `variation`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "delay_yellow": {
+          "description": "Delay ylw, 0..=10, catalog `delay_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "fx_green": {
+          "description": "FX grn, 0..=40, catalog `fx_variation`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "fx_red": {
+          "description": "FX red, 0..=40, catalog `fx_variation`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "fx_selected": {
+          "description": "FX selected, 0..=2, catalog `variation`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "fx_yellow": {
+          "description": "FX ylw, 0..=40, catalog `fx_variation`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "mod_green": {
+          "description": "Mod grn, 0..=40, catalog `fx_variation`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "mod_red": {
+          "description": "Mod red, 0..=40, catalog `fx_variation`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "mod_selected": {
+          "description": "mod selected, 0..=2, catalog `variation`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "mod_yellow": {
+          "description": "Mod ylw, 0..=40, catalog `fx_variation`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "reverb_green": {
+          "description": "Reverb grn, 0..=6, catalog `reverb_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "reverb_layer_green": {
+          "description": "Layer mode grn, 0..=2, catalog `layer_mode`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "reverb_layer_red": {
+          "description": "Layer mode red, 0..=2, catalog `layer_mode`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "reverb_layer_yellow": {
+          "description": "Layer mode ylw, 0..=2, catalog `layer_mode`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "reverb_red": {
+          "description": "Reverb red, 0..=6, catalog `reverb_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "reverb_selected": {
+          "description": "reverb selected, 0..=2, catalog `variation`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "reverb_yellow": {
+          "description": "Reverb ylw, 0..=6, catalog `reverb_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "booster_green",
+        "booster_red",
+        "booster_yellow",
+        "mod_green",
+        "mod_red",
+        "mod_yellow",
+        "fx_green",
+        "fx_red",
+        "fx_yellow",
+        "delay_green",
+        "delay_red",
+        "delay_yellow",
+        "reverb_green",
+        "reverb_red",
+        "reverb_yellow",
+        "delay2_green",
+        "delay2_red",
+        "delay2_yellow",
+        "reverb_layer_green",
+        "reverb_layer_red",
+        "reverb_layer_yellow",
+        "boost_selected",
+        "mod_selected",
+        "fx_selected",
+        "delay_selected",
+        "reverb_selected"
+      ]
+    },
+    "Wah95e": {
+      "description": "`mod.wah_95e`.",
+      "type": "object",
+      "properties": {
+        "direct_mix": {
+          "description": "Direct mix, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "effect_level": {
+          "description": "Effect level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pedal_max": {
+          "description": "Pedal max, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pedal_min": {
+          "description": "Pedal min, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pedal_pos": {
+          "description": "Pedal pos, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "pedal_pos",
+        "pedal_min",
+        "pedal_max",
+        "effect_level",
+        "direct_mix"
+      ]
+    },
+    "WaveSynth": {
+      "description": "`mod.wave_synth`.",
+      "type": "object",
+      "properties": {
+        "cutoff": {
+          "description": "Cutoff, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "direct_mix": {
+          "description": "Direct mix, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "flt_decay": {
+          "description": "Filter decay, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "flt_depth": {
+          "description": "Filter depth, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "flt_sens": {
+          "description": "Filter sens, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "resonance": {
+          "description": "Resonance, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "syn_level": {
+          "description": "Synth level, 0..=100.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "wave": {
+          "description": "Wave, 0..=1, catalog `wave`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "wave",
+        "cutoff",
+        "resonance",
+        "flt_sens",
+        "flt_decay",
+        "flt_depth",
+        "syn_level",
+        "direct_mix"
+      ]
+    }
+  }
+}

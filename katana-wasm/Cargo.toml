@@ -1,0 +1,28 @@
+[package]
+name = "katana-wasm"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "WASM + TypeScript bindings for katana-core."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+katana-core = { workspace = true, features = ["tsify"] }
+midi-access-core = { workspace = true }
+wasm-bindgen = { workspace = true }
+serde = { workspace = true }
+serde_norway = { workspace = true }
+serde-wasm-bindgen = { workspace = true }
+tsify = { workspace = true }
+
+[dev-dependencies]
+wasm-bindgen-test = "0.3"
+
+# wasm-opt bundled with wasm-pack doesn't accept some features rustc emits; the
+# binary is fine without the post-processing step.
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = false

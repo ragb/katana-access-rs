@@ -1,0 +1,26 @@
+[package]
+name = "katana"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+default-run = "katana"
+description = "CLI + MCP server for the BOSS KATANA MkII (dump/sync/diff/show/lint/schema/catalog/resolve)."
+
+[[bin]]
+name = "katana"
+path = "src/main.rs"
+
+# MCP server for LLM-assisted patch authoring.
+[[bin]]
+name = "katana-mcp"
+path = "src/bin/mcp.rs"
+
+[dependencies]
+# Both engines are generic; `katana` only wires its Device impl into them.
+katana-core = { workspace = true, features = ["schema"] }
+midi-access-cli = { workspace = true }
+midi-access-mcp = { workspace = true }
+anyhow = { workspace = true }
+clap = { workspace = true }

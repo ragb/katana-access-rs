@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Setup",
+  "description": "`root`.",
+  "type": "object",
+  "properties": {
+    "channel": {
+      "description": "Channel, 0..=8, catalog `channel`.",
+      "type": "integer",
+      "format": "uint8",
+      "maximum": 255,
+      "minimum": 0
+    },
+    "reserved": {
+      "$ref": "#/$defs/SetupReserved",
+      "default": {}
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "channel"
+  ],
+  "$defs": {
+    "SetupReserved": {
+      "description": "Bytes of each block that no named parameter covers (padding and\nparameters BTS does not name), as hex. Kept so a dump re-encodes\nbyte-exact; an empty string writes BTS's initial values.",
+      "type": "object",
+      "additionalProperties": false
+    }
+  }
+}

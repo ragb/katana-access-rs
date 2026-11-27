@@ -1,0 +1,145 @@
+# KATANA SysEx notes
+
+Running discovery log. BOSS publishes no MIDI implementation for the KATANA;
+the parameter map is BOSS TONE STUDIO for KATANA MkII's own (BTS,
+`address_map.js`), turned into `katana-core/src/mk2/` by `tools/gen/gen_map.py`.
+Each fact says where it came from:
+
+- **BTS**: BOSS TONE STUDIO for KATANA MkII 2.1.0 (build 47, address map dated
+  2022-06-27), read from its embedded web UI (`reference/extract_bts_ui.py`).
+  Roland's code: read locally, never committed.
+- **community**: named source, cross-check only.
+- **verified**: checked on a real KATANA-100 MkII with
+  `tools/explore/katanaprobe.py` and the `katana` CLI.
+
+Nothing is marked verified yet.
+
+## Session 0, 2026-11-27: BTS, offline
+
+### Framing (BTS)
+
+`product_setting.js`, `midi_controller.js`, `constant.js`:
+
+| Field | Value |
+|---|---|
+| Header | `F0 41 <dev> 00 00 00 33 <cmd>`: model ID `00 00 00 33` (4 bytes) |
+| Device ID | `10`; BTS adopts byte 2 of the identity reply. Inbound DT1s with device ID `7F` are accepted too. |
+| RQ1 / DT1 | `11` / `12`, 4-byte 7-bit address, 4-byte 7-bit size |
+| Checksum | Roland: `(128 - sum(address + data) % 128) & 0x7F` |
+| Chunking | `SYSEX_MAXLEN = 128`: reads and writes are split at 128 bytes |
+| Pacing | `interval: 20` ms between messages, RQ1 timeout 15 s |
+
+Address arithmetic is the usual packed 28-bit value (`nibble()` /
+`_7bitize()` in `converter.js`); every address in `address_map.js` is in wire
+form.
+
+### Identity and model detection (BTS)
+
+`midi_connect_controller.js` sends `F0 7E 7F 06 01 F7` and accepts a reply
+whose bytes 0–1 are `F0 7E` and bytes 3–7 are `06 02 41 33 03` (family code
+`33 03`). It then calls `modelInfo.setModel(msg.slice(20, 22))`: the **byte at
+index 10**, the first revision byte, is the model code. `model_info.js` knows:
+
+| Code | Model | Channels/bank | GA-FC | Solo delay | Power control |
+|---|---|---|---|---|---|
+| `05` | KATANA-50 Mk II | 2 | no | no | no |
+| `06` | KATANA-100 Mk II | 4 | yes | no | no |
+| `07` | KATANA-100/212 Mk II | 4 | yes | no | no |
+| `08` | KATANA-HEAD Mk II | 4 | yes | no | no |
+| `09` | KATANA Artist Mk II | 4 | yes | yes | yes |
+| `0A` | KATANA-50 Mk II EX | 4 | yes | no | no |
+| `0B` | KATANA Artist Mk II HEAD | 4 | yes | yes | yes |
+
+Any other code makes BTS refuse the amp ("wrong device"). `katana-core`'s
+`profile.rs` does the same: unknown codes and other generations are refused.
+
+### Connect handshake (BTS)
+
+1. Identity request; check the reply; adopt its device ID; pick the model.
+2. RQ1 `7F 00 00 00` size 1: editor communication level. BTS for MkII expects
+   **8**; lower means "update the amp", higher "update BTS".
+3. DT1 `7F 00 00 01` = `01`: editor communication mode on.
+4. Read patch names (stored patch name blocks), then the temporary patch,
+   system and status areas, then RQ1 `7F 01 02 02` (GA-FC type).
+5. On exit, DT1 `7F 00 00 01` = `00`.
+
+### Address map (BTS)
+
+| Area | Address | Contents |
+|---|---|---|
+| system | `00 00 00 00` | USB levels/loopback, global EQ (switch, type, position, PEQ, GEQ), line out air feel, expand mode, power-amp-in cab EQ |
+| | `00 00 00 2E` / `2F` | tone shape select, power control (half power adjust) |
+| | `00 00 00 30` / `50` / `70` | tone shapes 1–3 (BTS: `toneshape-*`; same layout as the global EQ) |
+| | `00 00 01 10` … `01 20` | line out custom (switch, select, mic 1/2 type, distance, position), GA-FC SW1–5 functions |
+| | `00 02 00 00` | MIDI: RX channel, CC numbers per function, PC number per channel |
+| setup | `00 01 00 00` | current channel (`PATCH NUM`, two 7-bit bytes, 0 PANEL, 1–4 A CH1–4, 5–8 B CH1–4). BTS's `CURRENT_PATCH_NUMBER`. |
+| stored patches | `10 0n 00 00`, n = 0–8 | PANEL, A CH1–4, B CH1–4 (BTS `UserPatch(1)`…`(9)`) |
+| temporary patch | `60 00 00 00` | the edit buffer |
+| commands | `7F 00 00 00` … | comm level, comm mode, running mode, comm revision; `7F 00 01 00` patch select, `7F 00 01 04` patch write; `7F 01 00 03` temp clear; `7F 01 01 00`–`07` panel buttons (amp variation, booster…reverb colour, delay/delay2 tap); `7F 01 02 01` amp-in slave mode, `7F 01 02 02` GA-FC type |
+
+A patch is 31 blocks from the patch base: name `+00 00` (16 chars),
+`Patch_0` `+00 10` (booster, amp, EQ), EQ 2 `+00 60`, MOD `+01 00`, FX
+`+03 00`, delay `+05 00`, delay 2 `+05 20`, `Patch_1` `+05 40` (reverb, pedal
+FX, foot volume, send/return, NS, master key, solo, contour), `Patch_2`
+`+06 20` (chain, positions, variation types per colour, pedal and switch
+functions, cabinet resonance), status `+06 50` (panel knob positions and
+LEDs), knob/pedal/GA-FC assigns `+07 00` … `+0E 30`, control assigns `+0F 00`,
+FS1 tip/ring `+0F 08`, solo EQ and solo delay `+0F 10`, contours 1–3 `+0F 30`
+… `+0F 40`.
+
+**Open question 5 (effect parameter layout) is answered by the map:** MOD and
+FX each hold **every** effect type's parameters in fixed sub-ranges of one
+225-byte block (T.Wah at `+01`, … Chorus at `+B7`, … Pedal Bend at `+DD`);
+the TYPE byte only selects which one runs. The document keeps them all
+(`mod.chorus.*`, `mod.phaser.*` …), and the editor shows the group for the
+current type (`FX_TYPE_GROUPS`).
+
+Each knob (booster, MOD, FX, delay, reverb) also stores a type per colour
+(`Patch_2`: `FXBOX_ASGN_*_G/R/Y`) and which colour is selected
+(`FXBOX_SEL_*`).
+
+### Reads and writes (BTS)
+
+- Every block is read with RQ1s of at most 128 bytes; padding bytes inside a
+  block are read and written too.
+- BTS writes a patch's blocks in a fixed order (`editor_setting.js`), not
+  address order; `katana-core` follows it (`PATCH_WRITE_ORDER`).
+- When BTS loads a library patch into the temporary patch it **leaves out the
+  status block** (`librarian_setting.js` `ExclusionSet`); writes to stored
+  patches include it. The `edit` area does the same. Whether writing status
+  to the temporary patch moves the amp's knob state is unknown.
+- Saving to a channel: the librarian writes the patch blocks straight to
+  `10 0n 00 00`; `writeCommand` is a no-op. The patch-write command
+  `7F 00 01 04` is used only by the "write" dialog (temporary → channel).
+
+### Value names (BTS)
+
+From BTS's selectors and display strings (`export/layout.div`,
+`export/item.json`, extracted by `tools/gen/btsnames.py`): booster, MOD/FX,
+delay, reverb and pedal FX types, wah/comp/limiter/sim types, EQ frequency
+tables, chain patterns, pedal and footswitch functions, MIDI channels and CC
+numbers, line-out mic settings, tone shape positions, contour types. The
+panel's AMP TYPE knob (`Status` byte 0) is ACOUSTIC, CLEAN, CRUNCH, LEAD,
+BROWN; the internal preamp type (`PRM_PREAMP_A_TYPE`, 0–32) has no names in
+BTS.
+
+Gaps in BTS's lists, values the amp might still hold: booster types 7, 24,
+25; MOD/FX types 5, 8, 11, 13, 17, 24, 30, 32–34; delay types 3–5; reverb
+types 0 and 2. These are probably MkI-era types BTS hides.
+
+## Open questions for the hardware
+
+1. Identity reply bytes: is byte 10 `06` on the KATANA-100 MkII? What are the
+   other revision bytes?
+2. Does an RQ1 for a whole block return one DT1 or several? Does an RQ1 over a
+   whole patch span return every block? Gaps skipped or padded?
+3. In editor mode, does the amp push a DT1 for every knob, button and channel
+   change? Which addresses: the patch parameters, the status block, or both?
+4. On a channel change (panel or GA-FC): a current-channel DT1, a patch dump,
+   a program change?
+5. *(answered by BTS, above)*
+6. Can BTS `.tsl` liveset files be imported? (format: JSON; BTS's
+   `liveset_converter.js` and `ktn_mk1_model.js` read them.)
+7. Does writing the current channel (`00 01 00 00`) switch channels, as BTS's
+   `setCurrentPatch` suggests? Does writing a stored patch's address persist
+   across a power cycle?

@@ -1,0 +1,958 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "System",
+  "description": "`root`.",
+  "type": "object",
+  "properties": {
+    "expand_mode": {
+      "description": "Expand mode, 0..=1.",
+      "type": "integer",
+      "format": "uint8",
+      "maximum": 255,
+      "minimum": 0
+    },
+    "ga_fc": {
+      "$ref": "#/$defs/GaFc"
+    },
+    "global_eq": {
+      "$ref": "#/$defs/GlobalEq"
+    },
+    "line_out": {
+      "$ref": "#/$defs/LineOut"
+    },
+    "midi": {
+      "$ref": "#/$defs/Midi"
+    },
+    "power_amp_in": {
+      "$ref": "#/$defs/PowerAmpIn"
+    },
+    "power_control": {
+      "description": "Half power adjust, 0..=8, catalog `power_control`.",
+      "type": "integer",
+      "format": "uint8",
+      "maximum": 255,
+      "minimum": 0
+    },
+    "reserved": {
+      "$ref": "#/$defs/SystemReserved",
+      "default": {}
+    },
+    "tone_shape_1": {
+      "$ref": "#/$defs/ToneShape"
+    },
+    "tone_shape_2": {
+      "$ref": "#/$defs/ToneShape"
+    },
+    "tone_shape_3": {
+      "$ref": "#/$defs/ToneShape"
+    },
+    "tone_shape_select": {
+      "description": "EQ select, 0..=2.",
+      "type": "integer",
+      "format": "uint8",
+      "maximum": 255,
+      "minimum": 0
+    },
+    "usb": {
+      "$ref": "#/$defs/Usb"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "usb",
+    "global_eq",
+    "line_out",
+    "expand_mode",
+    "power_amp_in",
+    "tone_shape_select",
+    "power_control",
+    "tone_shape_1",
+    "tone_shape_2",
+    "tone_shape_3",
+    "ga_fc",
+    "midi"
+  ],
+  "$defs": {
+    "GaFc": {
+      "description": "`ga_fc`.",
+      "type": "object",
+      "properties": {
+        "sw1": {
+          "description": "GA-FC sw1, 0..=9, catalog `ga_fc_function`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "sw2": {
+          "description": "GA-FC sw2, 0..=9, catalog `ga_fc_function`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "sw3": {
+          "description": "GA-FC sw3, 0..=9, catalog `ga_fc_function`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "sw4": {
+          "description": "GA-FC sw4, 0..=9, catalog `ga_fc_function`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "sw5": {
+          "description": "GA-FC sw5, 0..=9, catalog `ga_fc_function`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "sw1",
+        "sw2",
+        "sw3",
+        "sw4",
+        "sw5"
+      ]
+    },
+    "GlobalEq": {
+      "description": "`global_eq`.",
+      "type": "object",
+      "properties": {
+        "eq_type": {
+          "description": "Type, 0..=1, catalog `eq_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "geq_band1": {
+          "description": "31Hz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band10": {
+          "description": "16KHz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band2": {
+          "description": "62Hz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band3": {
+          "description": "125Hz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band4": {
+          "description": "250Hz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band5": {
+          "description": "500Hz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band6": {
+          "description": "1KHz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band7": {
+          "description": "2KHz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band8": {
+          "description": "4KHz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band9": {
+          "description": "8KHz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_level": {
+          "description": "Level, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "location": {
+          "description": "Position, 0..=3, catalog `eq_location`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "on": {
+          "description": "On.",
+          "type": "boolean"
+        },
+        "peq_high_cut": {
+          "description": "High cut, 0..=14, catalog `high_cut`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "peq_high_gain": {
+          "description": "High gain, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "peq_highmid_freq": {
+          "description": "High-mid freq, 0..=27, catalog `eq_freq`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "peq_highmid_gain": {
+          "description": "High-mid gain, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "peq_highmid_q": {
+          "description": "High-mid q, 0..=5, catalog `eq_q`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "peq_level": {
+          "description": "Level, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "peq_low_cut": {
+          "description": "Low cut, 0..=17, catalog `low_cut`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "peq_low_gain": {
+          "description": "Low gain, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "peq_lowmid_freq": {
+          "description": "Low-mid freq, 0..=27, catalog `eq_freq`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "peq_lowmid_gain": {
+          "description": "Low-mid gain, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "peq_lowmid_q": {
+          "description": "Low-mid q, 0..=5, catalog `eq_q`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "on",
+        "eq_type",
+        "location",
+        "peq_low_cut",
+        "peq_low_gain",
+        "peq_lowmid_freq",
+        "peq_lowmid_q",
+        "peq_lowmid_gain",
+        "peq_highmid_freq",
+        "peq_highmid_q",
+        "peq_highmid_gain",
+        "peq_high_gain",
+        "peq_high_cut",
+        "peq_level",
+        "geq_band1",
+        "geq_band2",
+        "geq_band3",
+        "geq_band4",
+        "geq_band5",
+        "geq_band6",
+        "geq_band7",
+        "geq_band8",
+        "geq_band9",
+        "geq_band10",
+        "geq_level"
+      ]
+    },
+    "LineOut": {
+      "description": "`line_out`.",
+      "type": "object",
+      "properties": {
+        "air_feel": {
+          "description": "Line out air feel, 0..=2, catalog `air_feel`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "custom": {
+          "description": "Custom.",
+          "type": "boolean"
+        },
+        "custom_1": {
+          "$ref": "#/$defs/LineOutCustomMic"
+        },
+        "custom_2": {
+          "$ref": "#/$defs/LineOutCustomMic"
+        },
+        "custom_select": {
+          "description": "Custom select, 0..=1, catalog `custom_select`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "air_feel",
+        "custom",
+        "custom_select",
+        "custom_1",
+        "custom_2"
+      ]
+    },
+    "LineOutCustomMic": {
+      "description": "`line_out.custom_1`.",
+      "type": "object",
+      "properties": {
+        "mic_distance": {
+          "description": "Mic distance, 0..=20, catalog `mic_distance`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "mic_position": {
+          "description": "Mic position, 0..=10, catalog `mic_position`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "mic_type": {
+          "description": "Mic type, 0..=4, catalog `mic_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "mic_type",
+        "mic_distance",
+        "mic_position"
+      ]
+    },
+    "Midi": {
+      "description": "`midi`.",
+      "type": "object",
+      "properties": {
+        "cc_boost_sw": {
+          "description": "RxCcBoosterSw, 0..=62, catalog `cc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "cc_delay_sw": {
+          "description": "RxCcDelaySw, 0..=62, catalog `cc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "cc_exppedal": {
+          "description": "RxCcExpPedal, 0..=62, catalog `cc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "cc_fx_sw": {
+          "description": "RxCcFxSw, 0..=62, catalog `cc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "cc_gafcexexp1": {
+          "description": "RxCcGafcExExp1, 0..=62, catalog `cc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "cc_gafcexexp2": {
+          "description": "RxCcGafcExExp2, 0..=62, catalog `cc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "cc_gafcexexp3": {
+          "description": "RxCcGafcExExp3, 0..=62, catalog `cc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "cc_gafcexfs1": {
+          "description": "RxCcGafcExFs1, 0..=62, catalog `cc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "cc_gafcexfs2": {
+          "description": "RxCcGafcExFs2, 0..=62, catalog `cc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "cc_gafcexfs3": {
+          "description": "RxCcGafcExFs3, 0..=62, catalog `cc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "cc_gafcexp1": {
+          "description": "RxCcGafcExp1, 0..=62, catalog `cc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "cc_gafcexp2": {
+          "description": "RxCcGafcExp2, 0..=62, catalog `cc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "cc_gafcexp3": {
+          "description": "RxCcGafcExp3, 0..=62, catalog `cc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "cc_gafcfs1": {
+          "description": "RxCcGafcFs1, 0..=62, catalog `cc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "cc_gafcfs2": {
+          "description": "RxCcGafcFs2, 0..=62, catalog `cc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "cc_gafcfs3": {
+          "description": "RxCcGafcFs3, 0..=62, catalog `cc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "cc_mod_sw": {
+          "description": "RxCcModSw, 0..=62, catalog `cc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "cc_reverb_sw": {
+          "description": "RxCcReverbSw, 0..=62, catalog `cc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "cc_xlp_sw": {
+          "description": "RxCcSendReturnSw, 0..=62, catalog `cc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pc_a1": {
+          "description": "RxPcACh1, 0..=127, catalog `pc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pc_a2": {
+          "description": "RxPcACh2, 0..=127, catalog `pc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pc_a3": {
+          "description": "RxPcACh3, 0..=127, catalog `pc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pc_a4": {
+          "description": "RxPcACh4, 0..=127, catalog `pc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pc_b1": {
+          "description": "RxPcBCh1, 0..=127, catalog `pc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pc_b2": {
+          "description": "RxPcBCh2, 0..=127, catalog `pc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pc_b3": {
+          "description": "RxPcBCh3, 0..=127, catalog `pc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pc_b4": {
+          "description": "RxPcBCh4, 0..=127, catalog `pc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "pc_panel": {
+          "description": "RxPcPanel, 0..=127, catalog `pc_number`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "rx_channel": {
+          "description": "Rx channel, 0..=15, catalog `midi_channel`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "rx_channel",
+        "cc_boost_sw",
+        "cc_mod_sw",
+        "cc_fx_sw",
+        "cc_delay_sw",
+        "cc_reverb_sw",
+        "cc_xlp_sw",
+        "cc_exppedal",
+        "cc_gafcexp1",
+        "cc_gafcexp2",
+        "cc_gafcfs1",
+        "cc_gafcfs2",
+        "pc_panel",
+        "pc_a1",
+        "pc_a2",
+        "pc_a3",
+        "pc_a4",
+        "pc_b1",
+        "pc_b2",
+        "pc_b3",
+        "pc_b4",
+        "cc_gafcexp3",
+        "cc_gafcexexp1",
+        "cc_gafcexexp2",
+        "cc_gafcexexp3",
+        "cc_gafcfs3",
+        "cc_gafcexfs1",
+        "cc_gafcexfs2",
+        "cc_gafcexfs3"
+      ]
+    },
+    "PowerAmpIn": {
+      "description": "`power_amp_in`.",
+      "type": "object",
+      "properties": {
+        "cab_eq_freq": {
+          "description": "Freq, 1..=100 Hz.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "cab_eq_level": {
+          "description": "Level, -20..=20.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "cab_eq_type": {
+          "description": "Type, 0..=4, catalog `cab_eq_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "cab_eq_type",
+        "cab_eq_freq",
+        "cab_eq_level"
+      ]
+    },
+    "SystemReserved": {
+      "description": "Bytes of each block that no named parameter covers (padding and\nparameters BTS does not name), as hex. Kept so a dump re-encodes\nbyte-exact; an empty string writes BTS's initial values.",
+      "type": "object",
+      "properties": {
+        "system": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ToneShape": {
+      "description": "`tone_shape_1`.",
+      "type": "object",
+      "properties": {
+        "geq_band1": {
+          "description": "31Hz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band10": {
+          "description": "16KHz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band2": {
+          "description": "62Hz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band3": {
+          "description": "125Hz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band4": {
+          "description": "250Hz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band5": {
+          "description": "500Hz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band6": {
+          "description": "1KHz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band7": {
+          "description": "2KHz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band8": {
+          "description": "4KHz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_band9": {
+          "description": "8KHz, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "geq_level": {
+          "description": "Level, -24..=24 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "location": {
+          "description": "Position, 0..=3, catalog `eq_location`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "peq_high_cut": {
+          "description": "High cut, 0..=14, catalog `high_cut`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "peq_high_gain": {
+          "description": "High gain, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "peq_highmid_freq": {
+          "description": "High-mid freq, 0..=27, catalog `eq_freq`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "peq_highmid_gain": {
+          "description": "High-mid gain, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "peq_highmid_q": {
+          "description": "High-mid q, 0..=5, catalog `eq_q`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "peq_level": {
+          "description": "Level, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "peq_low_cut": {
+          "description": "Low cut, 0..=17, catalog `low_cut`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "peq_low_gain": {
+          "description": "Low gain, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "peq_lowmid_freq": {
+          "description": "Low-mid freq, 0..=27, catalog `eq_freq`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "peq_lowmid_gain": {
+          "description": "Low-mid gain, -20..=20 dB.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "peq_lowmid_q": {
+          "description": "Low-mid q, 0..=5, catalog `eq_q`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "tone_shape_type": {
+          "description": "Type, 0..=1, catalog `eq_type`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "tone_shape_type",
+        "location",
+        "peq_low_cut",
+        "peq_low_gain",
+        "peq_lowmid_freq",
+        "peq_lowmid_q",
+        "peq_lowmid_gain",
+        "peq_highmid_freq",
+        "peq_highmid_q",
+        "peq_highmid_gain",
+        "peq_high_gain",
+        "peq_high_cut",
+        "peq_level",
+        "geq_band1",
+        "geq_band2",
+        "geq_band3",
+        "geq_band4",
+        "geq_band5",
+        "geq_band6",
+        "geq_band7",
+        "geq_band8",
+        "geq_band9",
+        "geq_band10",
+        "geq_level"
+      ]
+    },
+    "Usb": {
+      "description": "`usb`.",
+      "type": "object",
+      "properties": {
+        "2_out_lev": {
+          "description": "Usb2 out level, 0..=100, catalog `usb_level`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "dir_monitor": {
+          "description": "USB dir monitor, 1..=1.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "dir_monitor_cmd": {
+          "description": "USB dir monitor cmd, 0..=0.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "in_out_mode": {
+          "description": "USB in out mode, 0..=0.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "input_level": {
+          "description": "USB input level, -20..=20.",
+          "type": "integer",
+          "format": "int8",
+          "maximum": 127,
+          "minimum": -128
+        },
+        "loopback": {
+          "description": "USB loopback.",
+          "type": "boolean"
+        },
+        "mix_lev": {
+          "description": "USB mix level, 0..=100, catalog `usb_level`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "out_lev": {
+          "description": "USB out level, 0..=100, catalog `usb_level`.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "in_out_mode",
+        "input_level",
+        "out_lev",
+        "mix_lev",
+        "dir_monitor",
+        "dir_monitor_cmd",
+        "loopback",
+        "2_out_lev"
+      ]
+    }
+  }
+}

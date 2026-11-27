@@ -1,0 +1,34 @@
+/target
+**/*.rs.bk
+
+# WASM build outputs
+/katana-wasm/pkg
+/katana-wasm/target
+
+# Roland code extracted from BOSS TONE STUDIO: local reference only, never
+# commit it. reference/map-dump.txt and reference/names.json are derived from
+# it, so they stay local too. (The extractor and the generators are kept.)
+reference/bts-ui/
+reference/map-dump.txt
+reference/names.json
+
+# BOSS manuals and text extracted from them: copyrighted, not redistributed.
+# (docs/sysex-notes.md, my own log, is kept.)
+docs/spec/
+
+# Dumps and logs produced while exploring
+tools/dumps/
+tools/explore/*.log
+tools/explore/logs/
+tools/explore/.venv/
+*_log.txt
+
+# IDE / tools
+.vscode/
+.idea/
+.claude/
+__pycache__/
+
+# OS
+.DS_Store
+Thumbs.db

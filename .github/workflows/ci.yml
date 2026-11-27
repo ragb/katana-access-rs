@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: "-D warnings"
+
+jobs:
+  native:
+    name: Native (Ubuntu)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Linux MIDI deps
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Format check
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+
+      - name: Test
+        run: cargo test --workspace --locked
+
+      - name: Verify schemas/ are up to date
+        # If this fails locally, run `tools/regen-schemas.sh` and commit.
+        run: |
+          for area in setup system edit; do
+            cargo run --release --bin katana --locked -- schema "$area" > "/tmp/$area.schema.json"
+            diff -u "schemas/katana-$area.schema.json" "/tmp/$area.schema.json"
+          done
+
+  wasm:
+    name: WASM bindings
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install wasm-pack
+        uses: taiki-e/install-action@v2
+        with:
+          # Pinned so builds are reproducible.
+          tool: wasm-pack@0.15.0
+
+      - name: wasm-pack test (Node)
+        working-directory: katana-wasm
+        run: wasm-pack test --node
+
+      - name: wasm-pack build (web)
+        working-directory: katana-wasm
+        run: wasm-pack build --target web --release
+
+      - name: Upload pkg/ artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: katana-wasm-pkg
+          path: katana-wasm/pkg/
+          if-no-files-found: error
