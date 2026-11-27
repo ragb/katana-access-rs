@@ -396,7 +396,7 @@ pub struct Booster {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Amp {
-    /// Preamp type, 0..=32.
+    /// Preamp type, 0..=32, catalog `preamp_type`.
     pub preamp_type: u8,
     /// Gain, 0..=120.
     pub gain: u8,

@@ -143,3 +143,31 @@ types 0 and 2. These are probably MkI-era types BTS hides.
 7. Does writing the current channel (`00 01 00 00`) switch channels, as BTS's
    `setCurrentPatch` suggests? Does writing a stored patch's address persist
    across a power cycle?
+
+### Community cross-check (2026-11-27)
+
+Sources: VController_v3 (Catrinus Feddema, GPL-2.0-or-later,
+`Firmware/VController_v3/MD_KTN.ino`); Katana MkII FxFloorBoard (Colin
+Willcocks, GPL, `midi.xml` v2.02 in the 2024-05-15 source zip); rawo/katana-ts
+(Apache-2.0) for Gen 3. Names and numbers only; no code used.
+
+- **Amp type address agrees with BTS:** both put the MkII preamp type at
+  `60 00 00 21` (`Patch_0` + `11`); `60 00 00 51` is the MkI address.
+- **Preamp type names** (`preamp_type` catalog) come from FxFloorBoard,
+  checked against VController: 0 NATURAL CLEAN … 24 LEAD, 28–32 the five
+  panel types' variations. 25–27 are named nowhere for MkII.
+- **Model byte agrees with BTS:** FxFloorBoard reads identity byte 10 too,
+  rejects `< 5` as MkI, and maps 5–11 to the same seven MkII models.
+  VController instead reads `7F 00 00 00` and treats `> 5` as MkII (BTS
+  expects 8). `profile.rs` now refuses codes 0–4 as MkI by name.
+- **Gen 3** answers with family `07 05` and uses model ID `01 05 07` and a
+  different map (katana-ts captures). `profile.rs` refuses it by name.
+- **Types BTS hides** have MkI names in both tools: MOD/FX 5 DIST, 8 TONE
+  MOD, 11 DEFRET, 13 SITAR SIM, 17 SOUND HOLD, 24 PAN, 30 SUB DELAY,
+  32 ROTARY 2, 33 TERA ECHO, 34 OVERTONE (VController has no MkII parameter
+  block for any of them); delay 3–5 DUAL SERIES / PARALLEL / L/R; reverb 0
+  AMBIENCE, 2 HALL 1; booster 7 LEAD DS (VController). Not added to the
+  catalogs: whether a MkII accepts them is unknown.
+- **Editor mode:** both tools switch `7F 00 00 01` on and off; FxFloorBoard
+  treats short inbound DT1s (e.g. `60 00 06 xx`) as panel feedback. Still
+  to verify (question 3).

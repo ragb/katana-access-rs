@@ -311,12 +311,27 @@ CATALOG_NAMES = {
     "ga_fc.sw1": "ga_fc_function",
     "mod.pedal_wah.type": "wah_type",
     "panel.amp_type": "amp_type",
+    "amp.preamp_type": "preamp_type",
 }
 
 # Value names BTS shows elsewhere than on the parameter's own control (the
 # panel AMP TYPE knob's labels, the variation colours).
 EXTRA_NAMES = {
     ("patch", "Status", 0x00): {0: "ACOUSTIC", 1: "CLEAN", 2: "CRUNCH", 3: "LEAD", 4: "BROWN"},
+    # The internal preamp type has no names in BTS. Community source:
+    # Colin Willcocks' Katana MkII FxFloorBoard (GPL), midi.xml "PREAMP: Type"
+    # (names are facts, not code), cross-checked with VController_v3's
+    # MD_KTN.ino. Values 25-27 are named nowhere; 28-32 are the panel types'
+    # variations.
+    ("patch", "Patch_0", 0x11): {
+        0: "NATURAL CLEAN", 1: "ACOUSTIC", 2: "COMBO CRUNCH", 3: "STACK CRUNCH",
+        4: "HIGAIN STACK", 5: "POWER DRIVE", 6: "EXTREME LEAD", 7: "CORE METAL",
+        8: "CLEAN", 9: "CLEAN TWIN", 10: "PRO CRUNCH", 11: "CRUNCH", 12: "DELUXE CRUNCH",
+        13: "VO DRIVE", 14: "VO LEAD", 15: "MATCH DRIVE", 16: "BG LEAD", 17: "BG DRIVE",
+        18: "MS-1959 I", 19: "MS-1959 I+II", 20: "R-FIER VINTAGE", 21: "R-FIER MODERN",
+        22: "T-AMP LEAD", 23: "BROWN", 24: "LEAD", 28: "ACOUSTIC VARIATION",
+        29: "CLEAN VARIATION", 30: "CRUNCH VARIATION", 31: "LEAD VARIATION", 32: "BROWN VARIATION",
+    },
 }
 COLOR_NAMES = {0: "GREEN", 1: "RED", 2: "YELLOW"}
 LED_NAMES = {0: "OFF", 1: "GREEN", 2: "RED", 3: "YELLOW"}

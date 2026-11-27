@@ -26,8 +26,15 @@ use thiserror::Error;
 
 use crate::sysex::{ROLAND_ID, is_identity_reply};
 
-/// Identity Reply family code of the KATANA.
+/// Identity Reply family code of the KATANA MkI and MkII.
 pub const KATANA_FAMILY: [u8; 2] = [0x33, 0x03];
+/// Identity Reply family code of the KATANA Gen 3 (community: rawo/katana-ts
+/// capture `F0 7E 10 06 02 41 07 05 00 00 06 00 00 00 F7`; it also uses another
+/// model ID and address map).
+pub const GEN3_FAMILY: [u8; 2] = [0x07, 0x05];
+/// MkI model codes are below 5 (community: FxFloorBoard rejects `< 5` as MkI;
+/// VController quotes a MkI reply with `01`).
+const MK1_CODES: std::ops::Range<u8> = 0x00..0x05;
 
 /// Editor communication level BTS for KATANA MkII expects (`7F 00 00 00`).
 pub const MK2_COMMUNICATION_LEVEL: u8 = 8;
@@ -212,10 +219,16 @@ impl ModelProfile {
         if !is_identity_reply(reply) {
             return Err(ProfileError::NotIdentityReply);
         }
+        if reply.len() >= 12 && reply[5] == ROLAND_ID && reply[6..8] == GEN3_FAMILY {
+            return Err(ProfileError::Unsupported("This KATANA", Generation::Gen3));
+        }
         if reply.len() < 12 || reply[5] != ROLAND_ID || reply[6..8] != KATANA_FAMILY {
             return Err(ProfileError::NotKatana(hex(reply)));
         }
         let code = reply[10];
+        if MK1_CODES.contains(&code) {
+            return Err(ProfileError::Unsupported("This KATANA", Generation::MkI));
+        }
         let p = Self::for_code(code).ok_or_else(|| ProfileError::UnknownModel {
             code,
             reply: hex(reply),
@@ -261,6 +274,22 @@ mod tests {
         for p in PROFILES {
             assert_eq!(ModelProfile::from_identity(&reply(p.code)).unwrap(), p);
         }
+    }
+
+    #[test]
+    fn other_generations_are_refused_by_name() {
+        assert_eq!(
+            ModelProfile::from_identity(&reply(0x01)),
+            Err(ProfileError::Unsupported("This KATANA", Generation::MkI))
+        );
+        let gen3 = [
+            0xF0, 0x7E, 0x10, 0x06, 0x02, 0x41, 0x07, 0x05, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00,
+            0xF7,
+        ];
+        assert_eq!(
+            ModelProfile::from_identity(&gen3),
+            Err(ProfileError::Unsupported("This KATANA", Generation::Gen3))
+        );
     }
 
     #[test]

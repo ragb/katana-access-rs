@@ -275,7 +275,7 @@
           "minimum": 0
         },
         "preamp_type": {
-          "description": "Preamp type, 0..=32.",
+          "description": "Preamp type, 0..=32, catalog `preamp_type`.",
           "type": "integer",
           "format": "uint8",
           "maximum": 255,

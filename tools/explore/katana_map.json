@@ -1724,7 +1724,7 @@
 "enc": "I7",
 "n": 1,
 "ofs": 0,
-"catalog": null
+"catalog": "preamp_type"
 },
 {
 "path": "amp.gain",
@@ -14785,6 +14785,38 @@
 "21": "HM-2",
 "22": "METAL CORE",
 "23": "CENTA OD"
+},
+"preamp_type": {
+"0": "NATURAL CLEAN",
+"1": "ACOUSTIC",
+"2": "COMBO CRUNCH",
+"3": "STACK CRUNCH",
+"4": "HIGAIN STACK",
+"5": "POWER DRIVE",
+"6": "EXTREME LEAD",
+"7": "CORE METAL",
+"8": "CLEAN",
+"9": "CLEAN TWIN",
+"10": "PRO CRUNCH",
+"11": "CRUNCH",
+"12": "DELUXE CRUNCH",
+"13": "VO DRIVE",
+"14": "VO LEAD",
+"15": "MATCH DRIVE",
+"16": "BG LEAD",
+"17": "BG DRIVE",
+"18": "MS-1959 I",
+"19": "MS-1959 I+II",
+"20": "R-FIER VINTAGE",
+"21": "R-FIER MODERN",
+"22": "T-AMP LEAD",
+"23": "BROWN",
+"24": "LEAD",
+"28": "ACOUSTIC VARIATION",
+"29": "CLEAN VARIATION",
+"30": "CRUNCH VARIATION",
+"31": "LEAD VARIATION",
+"32": "BROWN VARIATION"
 },
 "fx_type": {
 "0": "T.WAH",
