@@ -1,4 +1,4 @@
-# KATANA SysEx notes
+﻿# KATANA SysEx notes
 
 Running discovery log. BOSS publishes no MIDI implementation for the KATANA;
 the parameter map is BOSS TONE STUDIO for KATANA MkII's own (BTS,
@@ -37,7 +37,7 @@ form.
 ### Identity and model detection (BTS)
 
 `midi_connect_controller.js` sends `F0 7E 7F 06 01 F7` and accepts a reply
-whose bytes 0–1 are `F0 7E` and bytes 3–7 are `06 02 41 33 03` (family code
+whose bytes 0â€“1 are `F0 7E` and bytes 3â€“7 are `06 02 41 33 03` (family code
 `33 03`). It then calls `modelInfo.setModel(msg.slice(20, 22))`: the **byte at
 index 10**, the first revision byte, is the model code. `model_info.js` knows:
 
@@ -70,13 +70,13 @@ Any other code makes BTS refuse the amp ("wrong device"). `katana-core`'s
 |---|---|---|
 | system | `00 00 00 00` | USB levels/loopback, global EQ (switch, type, position, PEQ, GEQ), line out air feel, expand mode, power-amp-in cab EQ |
 | | `00 00 00 2E` / `2F` | tone shape select, power control (half power adjust) |
-| | `00 00 00 30` / `50` / `70` | tone shapes 1–3 (BTS: `toneshape-*`; same layout as the global EQ) |
-| | `00 00 01 10` … `01 20` | line out custom (switch, select, mic 1/2 type, distance, position), GA-FC SW1–5 functions |
+| | `00 00 00 30` / `50` / `70` | tone shapes 1â€“3 (BTS: `toneshape-*`; same layout as the global EQ) |
+| | `00 00 01 10` â€¦ `01 20` | line out custom (switch, select, mic 1/2 type, distance, position), GA-FC SW1â€“5 functions |
 | | `00 02 00 00` | MIDI: RX channel, CC numbers per function, PC number per channel |
-| setup | `00 01 00 00` | current channel (`PATCH NUM`, two 7-bit bytes, 0 PANEL, 1–4 A CH1–4, 5–8 B CH1–4). BTS's `CURRENT_PATCH_NUMBER`. |
-| stored patches | `10 0n 00 00`, n = 0–8 | PANEL, A CH1–4, B CH1–4 (BTS `UserPatch(1)`…`(9)`) |
+| setup | `00 01 00 00` | current channel (`PATCH NUM`, two 7-bit bytes, 0 PANEL, 1â€“4 A CH1â€“4, 5â€“8 B CH1â€“4). BTS's `CURRENT_PATCH_NUMBER`. |
+| stored patches | `10 0n 00 00`, n = 0â€“8 | PANEL, A CH1â€“4, B CH1â€“4 (BTS `UserPatch(1)`â€¦`(9)`) |
 | temporary patch | `60 00 00 00` | the edit buffer |
-| commands | `7F 00 00 00` … | comm level, comm mode, running mode, comm revision; `7F 00 01 00` patch select, `7F 00 01 04` patch write; `7F 01 00 03` temp clear; `7F 01 01 00`–`07` panel buttons (amp variation, booster…reverb colour, delay/delay2 tap); `7F 01 02 01` amp-in slave mode, `7F 01 02 02` GA-FC type |
+| commands | `7F 00 00 00` â€¦ | comm level, comm mode, running mode, comm revision; `7F 00 01 00` patch select, `7F 00 01 04` patch write; `7F 01 00 03` temp clear; `7F 01 01 00`â€“`07` panel buttons (amp variation, boosterâ€¦reverb colour, delay/delay2 tap); `7F 01 02 01` amp-in slave mode, `7F 01 02 02` GA-FC type |
 
 A patch is 31 blocks from the patch base: name `+00 00` (16 chars),
 `Patch_0` `+00 10` (booster, amp, EQ), EQ 2 `+00 60`, MOD `+01 00`, FX
@@ -84,15 +84,15 @@ A patch is 31 blocks from the patch base: name `+00 00` (16 chars),
 FX, foot volume, send/return, NS, master key, solo, contour), `Patch_2`
 `+06 20` (chain, positions, variation types per colour, pedal and switch
 functions, cabinet resonance), status `+06 50` (panel knob positions and
-LEDs), knob/pedal/GA-FC assigns `+07 00` … `+0E 30`, control assigns `+0F 00`,
-FS1 tip/ring `+0F 08`, solo EQ and solo delay `+0F 10`, contours 1–3 `+0F 30`
-… `+0F 40`.
+LEDs), knob/pedal/GA-FC assigns `+07 00` â€¦ `+0E 30`, control assigns `+0F 00`,
+FS1 tip/ring `+0F 08`, solo EQ and solo delay `+0F 10`, contours 1â€“3 `+0F 30`
+â€¦ `+0F 40`.
 
 **Open question 5 (effect parameter layout) is answered by the map:** MOD and
 FX each hold **every** effect type's parameters in fixed sub-ranges of one
-225-byte block (T.Wah at `+01`, … Chorus at `+B7`, … Pedal Bend at `+DD`);
+225-byte block (T.Wah at `+01`, â€¦ Chorus at `+B7`, â€¦ Pedal Bend at `+DD`);
 the TYPE byte only selects which one runs. The document keeps them all
-(`mod.chorus.*`, `mod.phaser.*` …), and the editor shows the group for the
+(`mod.chorus.*`, `mod.phaser.*` â€¦), and the editor shows the group for the
 current type (`FX_TYPE_GROUPS`).
 
 Each knob (booster, MOD, FX, delay, reverb) also stores a type per colour
@@ -111,7 +111,7 @@ Each knob (booster, MOD, FX, delay, reverb) also stores a type per colour
   to the temporary patch moves the amp's knob state is unknown.
 - Saving to a channel: the librarian writes the patch blocks straight to
   `10 0n 00 00`; `writeCommand` is a no-op. The patch-write command
-  `7F 00 01 04` is used only by the "write" dialog (temporary → channel).
+  `7F 00 01 04` is used only by the "write" dialog (temporary â†’ channel).
 
 ### Value names (BTS)
 
@@ -121,11 +121,11 @@ delay, reverb and pedal FX types, wah/comp/limiter/sim types, EQ frequency
 tables, chain patterns, pedal and footswitch functions, MIDI channels and CC
 numbers, line-out mic settings, tone shape positions, contour types. The
 panel's AMP TYPE knob (`Status` byte 0) is ACOUSTIC, CLEAN, CRUNCH, LEAD,
-BROWN; the internal preamp type (`PRM_PREAMP_A_TYPE`, 0–32) has no names in
+BROWN; the internal preamp type (`PRM_PREAMP_A_TYPE`, 0â€“32) has no names in
 BTS.
 
 Gaps in BTS's lists, values the amp might still hold: booster types 7, 24,
-25; MOD/FX types 5, 8, 11, 13, 17, 24, 30, 32–34; delay types 3–5; reverb
+25; MOD/FX types 5, 8, 11, 13, 17, 24, 30, 32â€“34; delay types 3â€“5; reverb
 types 0 and 2. These are probably MkI-era types BTS hides.
 
 ## Session 1, 2026-11-27: KATANA-100 MkII over USB
@@ -147,7 +147,7 @@ Probe: `katanaprobe.py read`, `devtest`, `revtest`; logs in
 - **Q2 (verified):** an RQ1 of up to 128 bytes, or a whole 225-byte block,
   comes back as one DT1. An RQ1 across the whole patch span
   (`60 00 00 00`, `0F 48`) comes back as 241-byte DT1s covering the span,
-  padding included, except that `60 00 07 44`–`07 7F` is skipped. Reads
+  padding included, except that `60 00 07 44`â€“`07 7F` is skipped. Reads
   across system blocks (`00 00 00 00`, 64 bytes) come back as one frame.
 - **Map and codec (verified):** system, setup, temporary patch and all nine
   stored patches decode, pass the typed model and re-encode to the amp's
@@ -166,14 +166,30 @@ Probe: `katanaprobe.py read`, `devtest`, `revtest`; logs in
   replies come back within a few ms, so the editor's completion-by-byte-count
   is what keeps it fast.
 
+- **Q3, panel feedback (verified, editor mode on):** every knob step pushes
+  two one-byte DT1s about 20 ms apart: the patch parameter and its status
+  byte (e.g. TREBLE: `60 00 00 26` `amp.treble`, then `60 00 06 55`
+  `panel.treble`). The two can differ by a few steps mid-turn and agree once
+  the knob stops. An effect knob (DELAY) pushes its effect level, feedback,
+  on/off, `panel.delay` and the LED colour. The reverb colour button pushed
+  `variations.reverb_selected`, `reverb.reverb_type`, `delay2.delay_type`,
+  `panel.reverb` and the LED. AMP TYPE pushes `panel.amp_type` (2 CRUNCH)
+  and `amp.preamp_type` (11 CRUNCH). Without editor mode, a 3-minute listen
+  heard nothing (nobody touched the amp then, so this is not conclusive).
+- **Q4, channel change (verified, panel buttons):** no Program Change. The
+  amp pushes `00 01 00 00` = `00 0n` (the new channel), then the whole new
+  temporary patch as 241-byte DT1s (`60 00 00 00` â€¦ `60 00 0F 44`+4, the
+  same `07 44`â€“`07 7F` hole as Q2). Selecting PANEL also pushes the panel
+  knob positions one by one afterwards. `device::collect` reassembles blocks
+  from frames that merely cover them, so the push decodes
+  (`pushed_patch_dump_decodes`).
+
 ## Open questions for the hardware
 
 1. *(answered, session 1)*
 2. *(answered, session 1)*
-3. In editor mode, does the amp push a DT1 for every knob, button and channel
-   change? Which addresses: the patch parameters, the status block, or both?
-4. On a channel change (panel or GA-FC): a current-channel DT1, a patch dump,
-   a program change?
+3. *(answered, session 1)*
+4. *(answered, session 1, panel buttons; GA-FC not tried)*
 5. *(answered by BTS, above)*
 6. Can BTS `.tsl` liveset files be imported? (format: JSON; BTS's
    `liveset_converter.js` and `ktn_mk1_model.js` read them.)
@@ -191,18 +207,18 @@ Willcocks, GPL, `midi.xml` v2.02 in the 2024-05-15 source zip); rawo/katana-ts
 - **Amp type address agrees with BTS:** both put the MkII preamp type at
   `60 00 00 21` (`Patch_0` + `11`); `60 00 00 51` is the MkI address.
 - **Preamp type names** (`preamp_type` catalog) come from FxFloorBoard,
-  checked against VController: 0 NATURAL CLEAN … 24 LEAD, 28–32 the five
-  panel types' variations. 25–27 are named nowhere for MkII.
+  checked against VController: 0 NATURAL CLEAN â€¦ 24 LEAD, 28â€“32 the five
+  panel types' variations. 25â€“27 are named nowhere for MkII.
 - **Model byte agrees with BTS:** FxFloorBoard reads identity byte 10 too,
-  rejects `< 5` as MkI, and maps 5–11 to the same seven MkII models.
+  rejects `< 5` as MkI, and maps 5â€“11 to the same seven MkII models.
   VController instead reads `7F 00 00 00` and treats `> 5` as MkII (BTS
-  expects 8). `profile.rs` now refuses codes 0–4 as MkI by name.
+  expects 8). `profile.rs` now refuses codes 0â€“4 as MkI by name.
 - **Gen 3** answers with family `07 05` and uses model ID `01 05 07` and a
   different map (katana-ts captures). `profile.rs` refuses it by name.
 - **Types BTS hides** have MkI names in both tools: MOD/FX 5 DIST, 8 TONE
   MOD, 11 DEFRET, 13 SITAR SIM, 17 SOUND HOLD, 24 PAN, 30 SUB DELAY,
   32 ROTARY 2, 33 TERA ECHO, 34 OVERTONE (VController has no MkII parameter
-  block for any of them); delay 3–5 DUAL SERIES / PARALLEL / L/R; reverb 0
+  block for any of them); delay 3â€“5 DUAL SERIES / PARALLEL / L/R; reverb 0
   AMBIENCE, 2 HALL 1; booster 7 LEAD DS (VController). Not added to the
   catalogs: whether a MkII accepts them is unknown.
 - **Editor mode:** both tools switch `7F 00 00 01` on and off; FxFloorBoard

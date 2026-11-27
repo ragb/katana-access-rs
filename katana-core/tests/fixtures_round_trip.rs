@@ -65,6 +65,41 @@ fn temporary_patch_round_trips_byte_exact() {
     assert_eq!(edit.len(), by_address(&raw).len() - 1);
 }
 
+/// On a channel change the amp pushes the new patch unasked: DT1s of 241
+/// bytes from `60 00 00 00` to `60 00 0F 48`, skipping `60 00 07 44`–`07 7F`
+/// (seen in session 1). Rebuild that push from the fixture: it must decode to
+/// the same patch, alone or mixed with block-sized replies.
+#[test]
+fn pushed_patch_dump_decodes() {
+    use katana_core::address::{from_u28, to_u28};
+    use katana_core::sysex::Frame;
+
+    let raw = fixture("temporary.syx");
+    let want = Katana::decode("edit", &raw).unwrap();
+    let base = to_u28([0x60, 0, 0, 0]);
+    let end = to_u28([0x60, 0, 0x0F, 0x48]);
+    let (hole, after) = (to_u28([0x60, 0, 0x07, 0x44]), to_u28([0x60, 0, 0x08, 0]));
+    let mut span = vec![0u8; (end - base) as usize];
+    for f in dt1_frames(&raw) {
+        let at = (to_u28(f.address) - base) as usize;
+        span[at..at + f.data.len()].copy_from_slice(&f.data);
+    }
+    let mut push = Vec::new();
+    for (lo, hi) in [(base, hole), (after, end)] {
+        let mut a = lo;
+        while a < hi {
+            let n = (hi - a).min(241);
+            let d = span[(a - base) as usize..(a - base + n) as usize].to_vec();
+            push.extend(Frame::data_set(0, from_u28(a), d).encode());
+            a += n;
+        }
+    }
+    assert_eq!(Katana::decode("edit", &push).unwrap(), want);
+    let mut mixed = raw.clone();
+    mixed.extend(&push);
+    assert_eq!(Katana::decode("edit", &mixed).unwrap(), want);
+}
+
 #[test]
 fn stored_patches_decode_and_round_trip() {
     // Names as the amp showed them (factory sounds of this unit).

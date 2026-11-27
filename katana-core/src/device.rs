@@ -191,18 +191,25 @@ pub fn dt1_frames(dump: &[u8]) -> Vec<Frame> {
         .collect()
 }
 
-/// Reassemble `len` bytes starting at `base` from DT1 frames whose addresses
-/// chain contiguously from `base`.
+/// Reassemble `len` bytes starting at `base` from DT1 frames that together
+/// cover the range. A frame may start before the range: on a channel change
+/// the amp pushes the whole patch as 241-byte DT1s that ignore block
+/// boundaries. Later frames win where frames overlap.
 pub fn collect(frames: &[Frame], base: [u8; 4], len: usize) -> Result<Vec<u8>, CodecError> {
     let mut out = Vec::with_capacity(len);
     let mut a = to_u28(base);
     while out.len() < len {
-        match frames.iter().rev().find(|f| to_u28(f.address) == a) {
-            Some(f) if !f.data.is_empty() => {
-                out.extend_from_slice(&f.data);
-                a += f.data.len() as u32;
+        let hit = frames.iter().rev().find_map(|f| {
+            let start = to_u28(f.address);
+            let skip = a.checked_sub(start)? as usize;
+            (skip < f.data.len()).then(|| &f.data[skip..])
+        });
+        match hit {
+            Some(d) => {
+                out.extend_from_slice(d);
+                a += d.len() as u32;
             }
-            _ => break,
+            None => break,
         }
     }
     if out.len() < len {
