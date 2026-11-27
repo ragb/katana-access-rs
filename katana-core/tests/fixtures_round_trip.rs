@@ -81,8 +81,8 @@ fn stored_patches_decode_and_round_trip() {
     ];
     for (slot, name) in expect {
         let raw = fixture(&format!("patch-{}.syx", slot.area()));
-        let v = Katana::decode(slot.area(), &raw)
-            .unwrap_or_else(|e| panic!("{}: {e}", slot.area()));
+        let v =
+            Katana::decode(slot.area(), &raw).unwrap_or_else(|e| panic!("{}: {e}", slot.area()));
         canonical(Target::Stored(slot), &v).unwrap();
         assert_eq!(v["name"].as_str(), Some(name), "{}", slot.area());
         let again = encode_at(&v, mk2::PATCH, slot.base(), 0, &[]).unwrap();
