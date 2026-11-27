@@ -23,7 +23,7 @@ use serde_norway::Value;
 use midi_access_core::{Area, Catalogs, Device, DeviceError, Inbound, Params, split_sysex};
 
 use crate::address::{
-    AddressSpace, SETUP_BASE, Slot, TEMPORARY_BASE, from_u28, size_field, to_u28,
+    AddressSpace, CMD_COMM_MODE, SETUP_BASE, Slot, TEMPORARY_BASE, from_u28, size_field, to_u28,
 };
 use crate::codec::{AreaMap, CodecError};
 use crate::mk2::{self, PANEL_BLOCK, PATCH_WRITE_ORDER};
@@ -405,6 +405,8 @@ impl Device for Katana {
     }
 
     /// Select channel `dest` (PANEL, A1–B4) by writing the current channel.
+    /// The amp ignores that write outside editor mode (session 1), so it is
+    /// wrapped in editor mode on … off.
     fn recall(dest: &str, _channel: u8) -> Option<Result<Vec<Vec<u8>>, DeviceError>> {
         Some(
             Slot::parse(dest)
@@ -413,7 +415,13 @@ impl Device for Katana {
                         "channel must be PANEL, A1-A4 or B1-B4, got {dest:?}"
                     ))
                 })
-                .map(|s| vec![select_channel_frame(s)]),
+                .map(|s| {
+                    vec![
+                        editor_mode_frame(true),
+                        select_channel_frame(s),
+                        editor_mode_frame(false),
+                    ]
+                }),
         )
     }
 
@@ -458,7 +466,13 @@ impl Device for Katana {
     }
 }
 
-/// DT1 selecting channel `slot` (writes the current channel number).
+/// DT1 switching editor communication mode on or off (`7F 00 00 01`).
+pub fn editor_mode_frame(on: bool) -> Vec<u8> {
+    Frame::data_set(DEVICE_ID_DEFAULT, CMD_COMM_MODE, vec![on as u8]).encode()
+}
+
+/// DT1 selecting channel `slot` (writes the current channel number). The amp
+/// only acts on it in editor mode.
 pub fn select_channel_frame(slot: Slot) -> Vec<u8> {
     Frame::data_set(DEVICE_ID_DEFAULT, SETUP_BASE, vec![0x00, slot.index()]).encode()
 }
@@ -484,8 +498,16 @@ mod tests {
                 }
             }
         }
+        // Recall may touch the command area only to switch editor mode, and
+        // must leave it off.
         for dest in ["panel", "A1", "B4"] {
-            sent.extend(Katana::recall(dest, 0).unwrap().unwrap());
+            let r = Katana::recall(dest, 0).unwrap().unwrap();
+            let last = Frame::decode(r.last().unwrap()).unwrap();
+            assert_eq!((last.address, last.data), (CMD_COMM_MODE, vec![0]));
+            sent.extend(
+                r.into_iter()
+                    .filter(|f| Frame::decode(f).unwrap().address != CMD_COMM_MODE),
+            );
         }
         assert!(sent.len() > 100);
         for f in &sent {
@@ -585,9 +607,15 @@ mod tests {
 
     #[test]
     fn recall_writes_the_current_channel() {
-        let f = Frame::decode(&Katana::recall("B2", 1).unwrap().unwrap()[0]).unwrap();
-        assert_eq!(f.address, SETUP_BASE);
-        assert_eq!(f.data, vec![0x00, 0x06]);
+        let frames = Katana::recall("B2", 1).unwrap().unwrap();
+        let f: Vec<Frame> = frames.iter().map(|b| Frame::decode(b).unwrap()).collect();
+        assert_eq!(f.len(), 3);
+        assert_eq!((f[0].address, f[0].data.clone()), (CMD_COMM_MODE, vec![1]));
+        assert_eq!(
+            (f[1].address, f[1].data.clone()),
+            (SETUP_BASE, vec![0x00, 0x06])
+        );
+        assert_eq!((f[2].address, f[2].data.clone()), (CMD_COMM_MODE, vec![0]));
         assert!(Katana::recall("C9", 1).unwrap().is_err());
     }
 

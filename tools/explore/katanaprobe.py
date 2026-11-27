@@ -49,6 +49,7 @@ RQ1, DT1 = 0x11, 0x12
 COMM_LEVEL = 0x7F000000
 COMM_MODE = 0x7F000001
 TEMPORARY = 0x60000000
+CURRENT_CHANNEL = 0x00010000
 USER_PATCH = 0x10000000
 SLOTS = ["PANEL", "A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4"]
 
@@ -138,7 +139,7 @@ class Amp:
                      f"outputs {mido.get_output_names()}. Is BOSS TONE STUDIO closed?")
         self.inp = mido.open_input(ins[0])
         self.out = mido.open_output(outs[0])
-        self.dev = 0x10
+        self.dev = 0x00  # verified: the amp ignores 10; identity() adopts its ID
         self.log = log
         self.editor_mode = False
         log(f"ports in={ins[0]!r} out={outs[0]!r}")
@@ -170,7 +171,8 @@ class Amp:
     def dt1(self, addr: int, data: list[int]):
         """Only editor mode and the temporary patch are writable here."""
         in_temp = TEMPORARY <= addr and pack(addr) + len(data) <= pack(TEMPORARY) + 0x1000
-        if addr != COMM_MODE and not in_temp:
+        channel = addr == CURRENT_CHANNEL and len(data) == 2 and data[0] == 0 and data[1] < 9
+        if addr != COMM_MODE and not in_temp and not channel:
             raise RuntimeError(f"refusing to write {addr:08X}")
         self.send(self.frame(DT1, addr, data))
 
@@ -383,6 +385,56 @@ def cmd_devtest():
         a.close()
 
 
+def cmd_chan(n: int):
+    """Q7: select channel n (0 PANEL, 1-4 A, 5-8 B) by writing the current
+    channel in editor mode; log what the amp answers and pushes."""
+    log = logger(LOGS / "chan.log")
+    a = Amp(log)
+    try:
+        a.identity()
+        a.editor_on()
+        _, before = a.read(CURRENT_CHANNEL, 2)
+        log(f"current channel before: {hexs(before)}")
+        a.dt1(CURRENT_CHANNEL, [0, n])
+        for f in a.drain(quiet_ms=800, max_ms=5000):
+            pr = a.parse_dt1(f)
+            log(f"pushed: {pr[0]:08X}+{len(pr[1])}" if pr else f"pushed: {hexs(f)}")
+        _, after = a.read(CURRENT_CHANNEL, 2)
+        log(f"current channel after: {hexs(after)} -> {'SWITCHED' if list(after) == [0, n] else 'NOT switched'}")
+        _, name = a.read(TEMPORARY, 16)
+        log(f"temporary patch name: {bytes(name).decode('ascii', 'replace')!r}")
+    finally:
+        a.close()
+
+
+def cmd_chantiming(n: int, g1: float, g2: float, g3: float | None = None):
+    """Editor on, wait g1 ms, select channel n, wait g2 ms, editor off; then
+    read the channel back. Finds the gaps a fire-and-forget recall needs."""
+    log = logger(LOGS / "chan.log")
+    a = Amp(log)
+    try:
+        a.identity()
+        a.editor_mode = True
+        a.out.send(mido.Message("sysex", data=a.frame(DT1, COMM_MODE, [1])))
+        time.sleep(g1 / 1000)
+        a.out.send(mido.Message("sysex", data=a.frame(DT1, CURRENT_CHANNEL, [0, n])))
+        time.sleep(g2 / 1000)
+        a.out.send(mido.Message("sysex", data=a.frame(DT1, COMM_MODE, [0])))
+        a.editor_mode = False
+        if g3 is not None:
+            # Close at once, as a one-shot CLI does, and check from a new session.
+            a.close()
+            time.sleep(g3 / 1000)
+            a = Amp(log)
+        time.sleep(1.0)
+        a.drain(300)
+        _, after = a.read(CURRENT_CHANNEL, 2)
+        log(f"chantiming n={n} g1={g1} g2={g2}: channel {hexs(after)} -> "
+            f"{'SWITCHED' if list(after) == [0, n] else 'NOT switched'}")
+    finally:
+        a.close()
+
+
 def cmd_revtest():
     """Lower the temporary patch's reverb effect level by one, verify, restore."""
     log = logger(LOGS / "revtest.log")
@@ -420,6 +472,11 @@ if __name__ == "__main__":
         cmd_listen(int(args[1]) if len(args) > 1 else 120)
     elif args[0] == "rq1":
         cmd_rq1(args[1], args[2])
+    elif args[0] == "chantiming":
+        cmd_chantiming(int(args[1]), float(args[2]), float(args[3]),
+                       float(args[4]) if len(args) > 4 else None)
+    elif args[0] == "chan":
+        cmd_chan(int(args[1]))
     elif args[0] == "devtest":
         cmd_devtest()
     elif args[0] == "revtest":
