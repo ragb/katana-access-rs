@@ -11,12 +11,13 @@ repository = "https://github.com/ragb/katana-access-rs"
 
 [workspace.dependencies]
 katana-core = { path = "katana-core" }
-# Shared foundation crates, pinned to the published kit (same tag the rest of the
-# family uses). For local development against an unreleased kit, point these at
+# Shared foundation crates, pinned to the published kit (v0.6.1: `load` paces
+# its SysEx and settles, which the KATANA needs). For local development against
+# an unreleased kit, point these at
 # `path = "../midi-access-kit/<crate>"`.
-midi-access-core = { git = "https://github.com/ragb/midi-access-kit", tag = "v0.6.0" }
-midi-access-cli = { git = "https://github.com/ragb/midi-access-kit", tag = "v0.6.0" }
-midi-access-mcp = { git = "https://github.com/ragb/midi-access-kit", tag = "v0.6.0" }
+midi-access-core = { git = "https://github.com/ragb/midi-access-kit", tag = "v0.6.1" }
+midi-access-cli = { git = "https://github.com/ragb/midi-access-kit", tag = "v0.6.1" }
+midi-access-mcp = { git = "https://github.com/ragb/midi-access-kit", tag = "v0.6.1" }
 thiserror = "2"
 serde = { version = "1", features = ["derive"] }
 serde_norway = "0.9"

@@ -30,6 +30,31 @@ fn by_address(bytes: &[u8]) -> BTreeMap<[u8; 4], Vec<u8>> {
         .collect()
 }
 
+/// Linear address -> byte of every DT1 in a buffer.
+fn bytes_at(bytes: &[u8]) -> BTreeMap<u32, u8> {
+    use katana_core::address::to_u28;
+    let mut m = BTreeMap::new();
+    for f in dt1_frames(bytes) {
+        for (i, &b) in f.data.iter().enumerate() {
+            m.insert(to_u28(f.address) + i as u32, b);
+        }
+    }
+    m
+}
+
+/// Every byte we write equals the amp's byte at that address, and the only
+/// bytes we leave out are `owned` many (the amp's own table).
+fn assert_writes_match(ours: &[u8], amp: &[u8], owned: usize, what: &str) {
+    let (ours, amp) = (bytes_at(ours), bytes_at(amp));
+    for (a, b) in &ours {
+        assert_eq!(amp.get(a), Some(b), "{what}: byte at {a:07X}");
+    }
+    assert_eq!(amp.len() - ours.len(), owned, "{what}: bytes left out");
+}
+
+/// Bytes per patch the amp keeps for itself (`Patch_1` + 0x40, 20 bytes).
+const OWNED_PER_PATCH: usize = 20;
+
 #[test]
 fn setup_holds_the_current_channel() {
     let v = Katana::decode("setup", &fixture("setup.syx")).unwrap();
@@ -59,10 +84,13 @@ fn temporary_patch_round_trips_byte_exact() {
     // The `edit` area leaves the panel status block out; with it, every
     // frame matches.
     let all = encode_at(&v, mk2::PATCH, [0x60, 0, 0, 0], 0, &[]).unwrap();
-    assert_eq!(by_address(&all), by_address(&raw));
+    assert_writes_match(&all, &raw, OWNED_PER_PATCH, "edit");
     let edit = by_address(&Katana::encode("edit", &v, 0).unwrap());
     assert!(!edit.contains_key(&[0x60, 0x00, 0x06, 0x50]));
-    assert_eq!(edit.len(), by_address(&raw).len() - 1);
+    // Patch_1 (+05 40, 91 bytes) is written around the amp's table at +0x40:
+    // 64 bytes, then the 7 from +0x54 (60 00 06 14).
+    assert_eq!(edit[&[0x60, 0x00, 0x05, 0x40]].len(), 0x40);
+    assert_eq!(edit[&[0x60, 0x00, 0x06, 0x14]].len(), 91 - 0x54);
 }
 
 /// On a channel change the amp pushes the new patch unasked: DT1s of 241
@@ -121,7 +149,9 @@ fn stored_patches_decode_and_round_trip() {
         canonical(Target::Stored(slot), &v).unwrap();
         assert_eq!(v["name"].as_str(), Some(name), "{}", slot.area());
         let again = encode_at(&v, mk2::PATCH, slot.base(), 0, &[]).unwrap();
-        assert_eq!(by_address(&again), by_address(&raw), "{}", slot.area());
+        assert_writes_match(&again, &raw, OWNED_PER_PATCH, slot.area());
+        // `--verify` decodes what was sent: our writes decode on their own.
+        assert_eq!(Katana::decode(slot.area(), &again).unwrap(), v);
     }
     // A stored patch is not readable at another slot's address.
     assert!(Katana::decode("a2", &fixture("patch-a1.syx")).is_err());

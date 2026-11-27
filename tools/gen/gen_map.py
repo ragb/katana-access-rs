@@ -281,6 +281,16 @@ STRUCT_NAMES = {
 }
 AREA_STRUCT = {"setup": "Setup", "system": "System", "patch": "Patch"}
 
+# Bytes the amp keeps for itself: never in the document, never written. The
+# fill is what a whole-block export (a .tsl liveset) carries there.
+# Patch_1 +0x40..0x53, inside BTS padding: a permutation of 0-19 the amp
+# rewrites on every stored-patch write (session 1); the fill is the table every
+# factory channel held.
+AMP_OWNED = {
+    ("patch", "Patch_1"): [(0x40, [0x11, 0x0B, 0x0F, 0x05, 0x06, 0x02, 0x0D, 0x0C, 0x04, 0x01,
+                                   0x07, 0x08, 0x09, 0x12, 0x00, 0x03, 0x0A, 0x13, 0x0E, 0x10])],
+}
+
 # Catalog names for value lists, by the first field path that uses them.
 CATALOG_NAMES = {
     "channel": "channel",
@@ -612,6 +622,8 @@ def main():
                         init[p["off"]] = raw & 0x7F
                     else:
                         init[p["off"] + i] = (raw >> (4 * (w - 1 - i))) & 0x0F
+            for o, fill in AMP_OWNED.get((akey, bname), []):
+                claimed.update(range(o, o + len(fill)))
             offs = [i for i in range(n) if i not in claimed]
             reserved[(akey, bi)] = (offs, [init[i] for i in offs])
 
@@ -655,9 +667,12 @@ def main():
         for bi, (bname, off, var) in enumerate(blocks):
             offs, init = reserved[(akey, bi)]
             wire = btsmap.unpack(off)
+            owned = ", ".join(f"({o}, &[{', '.join(f'0x{x:02X}' for x in fill)}])"
+                              for o, fill in AMP_OWNED.get((akey, bname), []))
             w(f"    Block {{ name: {rust_str(bname)}, key: {rust_str(snake(bname))}, addr: 0x{wire:08X}, "
               f"layout: &layout::{var.replace('prm_prop_', '').upper()}, "
-              f"reserved: &[{', '.join(map(str, offs))}], reserved_init: &[{', '.join(map(str, init))}] }},")
+              f"reserved: &[{', '.join(map(str, offs))}], reserved_init: &[{', '.join(map(str, init))}], "
+              f"owned: &[{owned}] }},")
         w("];")
         w("")
     for akey, binds in all_binds.items():

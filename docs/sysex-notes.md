@@ -221,9 +221,13 @@ Probe: `katanaprobe.py read`, `devtest`, `revtest`; logs in
   held `11 0B 0F 05 06 02 0D 0C 04 01 07 08 09 12 00 03 0A 13 0E 10`; after
   any stored write A4 holds `0B 0F 05 06 0A 02 04 00 0D 0C 01 07 11 08 09 12
   03 0E 10 13`, even when the original bytes are written back. Temporary-patch
-  writes leave it alone. So `--verify` on a stored write fails on these
-  bytes until the codec treats them as amp-owned. No audible effect checked.
-- Persistence across a power cycle: not yet tested.
+  writes leave it alone. No audible effect checked.
+- **So the codec treats those 20 bytes as the amp's** (`Block::owned`, from
+  `AMP_OWNED` in `gen_map.py`): not in the document, never written (Patch_1
+  goes out as two DT1s around them), filled with the factory table only in a
+  liveset export. With that, `katana sync a4 --verify` passes on the amp.
+- `katana load` works with midi-access-kit 0.6.1 (frames paced, 300 ms
+  settle); a `dump` straight after it is answered.
 
 ### Community cross-check (2026-11-27)
 

@@ -765,8 +765,8 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
 name = "midi-access-cli"
-version = "0.6.0"
-source = "git+https://github.com/ragb/midi-access-kit?tag=v0.6.0#7d7a0f66cc2098004a10a3c9e7aabb7d5217f889"
+version = "0.6.1"
+source = "git+https://github.com/ragb/midi-access-kit?tag=v0.6.1#b93a5d3369f883f062ea5d5c59c509428a5748ec"
 dependencies = [
  "anyhow",
  "clap",
@@ -782,8 +782,8 @@ dependencies = [
 
 [[package]]
 name = "midi-access-core"
-version = "0.6.0"
-source = "git+https://github.com/ragb/midi-access-kit?tag=v0.6.0#7d7a0f66cc2098004a10a3c9e7aabb7d5217f889"
+version = "0.6.1"
+source = "git+https://github.com/ragb/midi-access-kit?tag=v0.6.1#b93a5d3369f883f062ea5d5c59c509428a5748ec"
 dependencies = [
  "schemars",
  "serde",
@@ -794,8 +794,8 @@ dependencies = [
 
 [[package]]
 name = "midi-access-mcp"
-version = "0.6.0"
-source = "git+https://github.com/ragb/midi-access-kit?tag=v0.6.0#7d7a0f66cc2098004a10a3c9e7aabb7d5217f889"
+version = "0.6.1"
+source = "git+https://github.com/ragb/midi-access-kit?tag=v0.6.1#b93a5d3369f883f062ea5d5c59c509428a5748ec"
 dependencies = [
  "anyhow",
  "midi-access-cli",

@@ -171,9 +171,32 @@ pub struct Block {
     pub reserved: &'static [usize],
     /// BTS's initial values of those bytes (padding is zero).
     pub reserved_init: &'static [u8],
+    /// Byte ranges the amp keeps for itself, as `(offset, fill)`: left out of
+    /// the document and never written; `fill` stands in for them where a whole
+    /// block is needed (a liveset export).
+    pub owned: &'static [(usize, &'static [u8])],
 }
 
 impl Block {
+    /// The parts of the block that are written: `(offset, length)` runs
+    /// around the [`owned`](Self::owned) ranges.
+    pub fn written_runs(&self) -> Vec<(usize, usize)> {
+        let mut runs = Vec::new();
+        let mut at = 0;
+        let mut owned: Vec<_> = self.owned.iter().map(|(o, f)| (*o, f.len())).collect();
+        owned.sort();
+        for (o, n) in owned {
+            if o > at {
+                runs.push((at, o - at));
+            }
+            at = at.max(o + n);
+        }
+        if at < self.len() {
+            runs.push((at, self.len() - at));
+        }
+        runs
+    }
+
     pub fn len(&self) -> usize {
         self.layout.len
     }
@@ -319,6 +342,9 @@ impl AreaMap {
                 let mut v = vec![0u8; b.len()];
                 for (&o, &x) in b.reserved.iter().zip(b.reserved_init) {
                     v[o] = x;
+                }
+                for (o, fill) in b.owned {
+                    v[*o..*o + fill.len()].copy_from_slice(fill);
                 }
                 v
             })

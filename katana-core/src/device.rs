@@ -225,11 +225,23 @@ pub fn collect(frames: &[Frame], base: [u8; 4], len: usize) -> Result<Vec<u8>, C
 /// Decode an area's blocks (relative to `base`) from DT1 frames into its
 /// untyped document.
 pub fn decode_at(frames: &[Frame], map: AreaMap, base: [u8; 4]) -> Result<Value, CodecError> {
+    // Read each block around the bytes the amp owns, which are not in the
+    // document: a dump has them, our own writes do not.
     let blocks: Vec<Vec<u8>> = map
         .blocks
         .iter()
-        .map(|b| collect(frames, b.at(base), b.len()))
-        .collect::<Result<_, _>>()?;
+        .map(|b| {
+            let mut d = vec![0u8; b.len()];
+            for (o, fill) in b.owned {
+                d[*o..*o + fill.len()].copy_from_slice(fill);
+            }
+            for (o, n) in b.written_runs() {
+                let at = from_u28(to_u28(b.at(base)) + o as u32);
+                d[o..o + n].copy_from_slice(&collect(frames, at, n)?);
+            }
+            Ok(d)
+        })
+        .collect::<Result<_, CodecError>>()?;
     map.decode(|i, _| Ok(blocks[i].as_slice()))
 }
 
@@ -259,8 +271,13 @@ pub fn encode_at(
     }
     let mut out = Vec::new();
     for (b, data) in blocks {
-        if !skip.contains(&b.name) {
-            out.extend(data_set_frames(id, b.at(base), &data));
+        if skip.contains(&b.name) {
+            continue;
+        }
+        // Bytes the amp owns are never written.
+        for (o, n) in b.written_runs() {
+            let at = from_u28(to_u28(b.at(base)) + o as u32);
+            out.extend(data_set_frames(id, at, &data[o..o + n]));
         }
     }
     Ok(out)
@@ -523,8 +540,15 @@ mod tests {
             let doc = Katana::defaults(a.name).unwrap();
             assert!(Katana::accepts(a.name, &doc), "{}", a.name);
             let t = Target::parse(a.name).unwrap();
-            // What the amp would send back: every block, status included.
-            let reply = encode_at(&doc, t.map(), t.base(), 0x10, &[]).unwrap();
+            // What the amp would send back: every block whole, status and the
+            // amp's own bytes included.
+            let reply: Vec<u8> = t
+                .map()
+                .encode(&doc)
+                .unwrap()
+                .into_iter()
+                .flat_map(|(b, d)| data_set_frames(0, b.at(t.base()), &d))
+                .collect();
             let got = Katana::decode(a.name, &reply).unwrap();
             assert_eq!(got, doc, "{}", a.name);
         }
