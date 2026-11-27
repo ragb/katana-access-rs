@@ -28,8 +28,10 @@ pub const CMD_DT1: u8 = 0x12;
 /// Data Request 1: read.
 pub const CMD_RQ1: u8 = 0x11;
 
-/// The device ID a stock KATANA uses.
-pub const DEVICE_ID_DEFAULT: u8 = 0x10;
+/// The device ID a stock KATANA answers on: `00` (verified on a KATANA-100
+/// MkII, which reports `00` in its identity reply and ignores RQ1s sent to
+/// `10`). It also answers [`DEVICE_ID_BROADCAST`].
+pub const DEVICE_ID_DEFAULT: u8 = 0x00;
 /// Broadcast device ID.
 pub const DEVICE_ID_BROADCAST: u8 = 0x7F;
 

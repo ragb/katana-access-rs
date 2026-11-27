@@ -62,7 +62,13 @@ def unpack(v: int) -> int:
 
 
 def add(a: int, b: int) -> int:
+    """Wire address `a` plus wire-form offset `b`."""
     return unpack(pack(a) + pack(b))
+
+
+def addn(a: int, n: int) -> int:
+    """Wire address `a` plus `n` bytes."""
+    return unpack(pack(a) + n)
 
 
 def b4(v: int) -> list[int]:
@@ -249,7 +255,7 @@ def read_blocks(a: Amp, area: str, base=0):
         got = 0
         while got < n:
             k = min(128, n - got)
-            f, d = a.read(add(addr, got), k)
+            f, d = a.read(addn(addr, got), k)
             frames += f
             if len(d) != k:
                 a.log(f"  block {name} {addr:08X}+{got}: asked {k} bytes, got {len(d)} in {len(f)} frame(s): "
@@ -361,6 +367,22 @@ def cmd_rq1(addr: str, size: str):
         a.close()
 
 
+def cmd_devtest():
+    """Which device IDs does the amp answer RQ1s on? (reads only)"""
+    log = logger(LOGS / "devtest.log")
+    a = Amp(log)
+    try:
+        reply = a.identity()
+        log(f"identity: {hexs(reply or [])}; adopted device ID {a.dev:02X}")
+        for dev in (0x00, 0x10, 0x7F):
+            a.dev = dev
+            f, d = a.read(0x00010000, 2)
+            log(f"RQ1 00010000 with device ID {dev:02X}: {len(f)} frame(s) "
+                + "; ".join(hexs(x) for x in f))
+    finally:
+        a.close()
+
+
 def cmd_revtest():
     """Lower the temporary patch's reverb effect level by one, verify, restore."""
     log = logger(LOGS / "revtest.log")
@@ -398,6 +420,8 @@ if __name__ == "__main__":
         cmd_listen(int(args[1]) if len(args) > 1 else 120)
     elif args[0] == "rq1":
         cmd_rq1(args[1], args[2])
+    elif args[0] == "devtest":
+        cmd_devtest()
     elif args[0] == "revtest":
         cmd_revtest()
     else:

@@ -1,0 +1,93 @@
+//! Round trips against real KATANA-100 MkII dumps (captured 2026-11-27 with
+//! `tools/explore/katanaprobe.py read`; identity revision `06 00 00 00`,
+//! editor communication level 8).
+//!
+//! The probe reads every block in pieces of at most 128 bytes, as BTS does, so
+//! the amp's frames line up with ours. Every fixture must decode, pass the
+//! typed model, and re-encode to the amp's bytes exactly.
+
+use std::collections::BTreeMap;
+
+use katana_core::Katana;
+use katana_core::address::Slot;
+use katana_core::device::{Target, canonical, dt1_frames, encode_at};
+use katana_core::mk2;
+use midi_access_core::Device;
+
+fn fixture(name: &str) -> Vec<u8> {
+    std::fs::read(format!(
+        "{}/tests/fixtures/{name}",
+        env!("CARGO_MANIFEST_DIR")
+    ))
+    .unwrap()
+}
+
+/// address -> data of every DT1 in a buffer.
+fn by_address(bytes: &[u8]) -> BTreeMap<[u8; 4], Vec<u8>> {
+    dt1_frames(bytes)
+        .into_iter()
+        .map(|f| (f.address, f.data))
+        .collect()
+}
+
+#[test]
+fn setup_holds_the_current_channel() {
+    let v = Katana::decode("setup", &fixture("setup.syx")).unwrap();
+    // The amp was on A: CH1.
+    assert_eq!(v["channel"].as_u64(), Some(1));
+    let again = Katana::encode("setup", &v, 0).unwrap();
+    assert_eq!(by_address(&again), by_address(&fixture("setup.syx")));
+}
+
+#[test]
+fn system_round_trips_byte_exact() {
+    let raw = fixture("system.syx");
+    let v = Katana::decode("system", &raw).unwrap();
+    canonical(Target::System, &v).unwrap();
+    let again = Katana::encode("system", &v, 0).unwrap();
+    assert_eq!(by_address(&again), by_address(&raw));
+}
+
+#[test]
+fn temporary_patch_round_trips_byte_exact() {
+    let raw = fixture("temporary.syx");
+    let v = Katana::decode("edit", &raw).unwrap();
+    canonical(Target::Edit, &v).unwrap();
+    assert_eq!(v["name"].as_str(), Some("Classic Crunch"));
+    assert_eq!(v["mod"]["fx_type"].as_u64(), Some(29)); // CHORUS
+    assert_eq!(v["reverb"]["reverb_type"].as_u64(), Some(5)); // SPRING
+    // The `edit` area leaves the panel status block out; with it, every
+    // frame matches.
+    let all = encode_at(&v, mk2::PATCH, [0x60, 0, 0, 0], 0, &[]).unwrap();
+    assert_eq!(by_address(&all), by_address(&raw));
+    let edit = by_address(&Katana::encode("edit", &v, 0).unwrap());
+    assert!(!edit.contains_key(&[0x60, 0x00, 0x06, 0x50]));
+    assert_eq!(edit.len(), by_address(&raw).len() - 1);
+}
+
+#[test]
+fn stored_patches_decode_and_round_trip() {
+    // Names as the amp showed them (factory sounds of this unit).
+    let expect = [
+        (Slot::Panel, "KATANA Mk2"),
+        (Slot::A(1), "Classic Crunch"),
+        (Slot::A(2), "KATANA Mk2"),
+        (Slot::A(3), "Classic Crunch"),
+        (Slot::A(4), "Classic Crunch"),
+        (Slot::B(1), "Echo Crunch"),
+        (Slot::B(2), "Modern Lead"),
+        (Slot::B(3), "Vintage Clean"),
+        (Slot::B(4), "Modern Power"),
+    ];
+    for (slot, name) in expect {
+        let raw = fixture(&format!("patch-{}.syx", slot.area()));
+        let v = Katana::decode(slot.area(), &raw)
+            .unwrap_or_else(|e| panic!("{}: {e}", slot.area()));
+        canonical(Target::Stored(slot), &v).unwrap();
+        assert_eq!(v["name"].as_str(), Some(name), "{}", slot.area());
+        let again = encode_at(&v, mk2::PATCH, slot.base(), 0, &[]).unwrap();
+        assert_eq!(by_address(&again), by_address(&raw), "{}", slot.area());
+    }
+    // A stored patch is not readable at another slot's address.
+    assert!(Katana::decode("a2", &fixture("patch-a1.syx")).is_err());
+}

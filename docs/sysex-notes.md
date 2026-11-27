@@ -12,7 +12,8 @@ Each fact says where it came from:
 - **verified**: checked on a real KATANA-100 MkII with
   `tools/explore/katanaprobe.py` and the `katana` CLI.
 
-Nothing is marked verified yet.
+Session 1 (below) verified reads, decoding and temporary-patch writes on a
+KATANA-100 MkII.
 
 ## Session 0, 2026-11-27: BTS, offline
 
@@ -23,7 +24,7 @@ Nothing is marked verified yet.
 | Field | Value |
 |---|---|
 | Header | `F0 41 <dev> 00 00 00 33 <cmd>`: model ID `00 00 00 33` (4 bytes) |
-| Device ID | `10`; BTS adopts byte 2 of the identity reply. Inbound DT1s with device ID `7F` are accepted too. |
+| Device ID | BTS's default is `10`, but it adopts byte 2 of the identity reply; the amp says `00` (session 1). Inbound DT1s with device ID `7F` are accepted too. |
 | RQ1 / DT1 | `11` / `12`, 4-byte 7-bit address, 4-byte 7-bit size |
 | Checksum | Roland: `(128 - sum(address + data) % 128) & 0x7F` |
 | Chunking | `SYSEX_MAXLEN = 128`: reads and writes are split at 128 bytes |
@@ -127,12 +128,48 @@ Gaps in BTS's lists, values the amp might still hold: booster types 7, 24,
 25; MOD/FX types 5, 8, 11, 13, 17, 24, 30, 32–34; delay types 3–5; reverb
 types 0 and 2. These are probably MkI-era types BTS hides.
 
+## Session 1, 2026-11-27: KATANA-100 MkII over USB
+
+Probe: `katanaprobe.py read`, `devtest`, `revtest`; logs in
+`tools/explore/logs/` (gitignored). Dumps in `katana-core/tests/fixtures/`.
+
+- **Identity (verified, Q1):** `F0 7E 00 06 02 41 33 03 00 00 06 00 00 00 F7`.
+  Family `33 03`, family number `00 00`, revision `06 00 00 00`: byte 10 is
+  `06`, KATANA-100 Mk II, as BTS says.
+- **Device ID is `00`, not `10` (verified).** The identity reply carries `00`
+  in byte 2; RQ1s sent with device ID `10` get **no answer**, `00` and `7F`
+  do. `DEVICE_ID_DEFAULT` is now `00`; the CLI's `--device` (default 0) is
+  the wire ID.
+- **Comm level (verified):** `7F 00 00 00` reads `08`. Editor mode on/off
+  (`7F 00 00 01`) accepted.
+- **Reads work outside editor mode** (verified): the current channel
+  (`00 01 00 00`) answered before editor mode was switched on.
+- **Q2 (verified):** an RQ1 of up to 128 bytes, or a whole 225-byte block,
+  comes back as one DT1. An RQ1 across the whole patch span
+  (`60 00 00 00`, `0F 48`) comes back as 241-byte DT1s covering the span,
+  padding included, except that `60 00 07 44`–`07 7F` is skipped. Reads
+  across system blocks (`00 00 00 00`, 64 bytes) come back as one frame.
+- **Map and codec (verified):** system, setup, temporary patch and all nine
+  stored patches decode, pass the typed model and re-encode to the amp's
+  bytes exactly (`tests/fixtures_round_trip.rs`). Factory names: PANEL and A2
+  `KATANA Mk2`, A1/A3/A4 `Classic Crunch`, B1 `Echo Crunch`, B2 `Modern
+  Lead`, B3 `Vintage Clean`, B4 `Modern Power`. A1's preamp type 8 is CLEAN
+  and its panel AMP TYPE is CLEAN, consistent with the community names.
+- **Temporary-patch writes (verified):** a one-byte DT1 to
+  `60 00 05 48` (reverb effect level) reads back, and restores. `katana sync
+  edit` of a whole patch (status block left out) lands: dump, diff clean.
+- **Panel status is derived and lags:** after a sync that changed the reverb
+  level, a dump straight away showed `panel.reverb` (knob position) one step
+  off; a later dump showed it back in step. The amp recomputes the status
+  block itself after parameter writes.
+- **Speed:** with 300 ms of quiet per RQ1, a patch (33 RQ1s) takes ~10 s;
+  replies come back within a few ms, so the editor's completion-by-byte-count
+  is what keeps it fast.
+
 ## Open questions for the hardware
 
-1. Identity reply bytes: is byte 10 `06` on the KATANA-100 MkII? What are the
-   other revision bytes?
-2. Does an RQ1 for a whole block return one DT1 or several? Does an RQ1 over a
-   whole patch span return every block? Gaps skipped or padded?
+1. *(answered, session 1)*
+2. *(answered, session 1)*
 3. In editor mode, does the amp push a DT1 for every knob, button and channel
    change? Which addresses: the patch parameters, the status block, or both?
 4. On a channel change (panel or GA-FC): a current-channel DT1, a patch dump,

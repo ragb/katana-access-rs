@@ -141,10 +141,10 @@ impl Target {
     }
 }
 
-/// Wire device ID. The KATANA answers on `10`; the engine's `--device` channel
-/// is not used.
-fn device_id(_ch: u8) -> u8 {
-    DEVICE_ID_DEFAULT
+/// Wire device ID: the engine's `--device` number as is. Its default, 0, is
+/// the `00` a stock KATANA answers on ([`DEVICE_ID_DEFAULT`]).
+fn device_id(ch: u8) -> u8 {
+    ch
 }
 
 fn dec(e: impl std::fmt::Display) -> DeviceError {
