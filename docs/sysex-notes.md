@@ -210,6 +210,21 @@ Probe: `katanaprobe.py read`, `devtest`, `revtest`; logs in
   editor keeps its port open and paces at 20 ms, so it is not affected.
 - `recall()` now sends editor on, select, editor off.
 
+### Stored-patch write (verified, session 1, user approved)
+
+- `katana sync a4` (DT1s straight to `10 04 00 00`, all blocks including
+  status, outside editor mode) **lands**: a name change read back, the
+  temporary patch untouched. Restoring the backup the same way worked too.
+- **The amp rewrites `Patch_1` + `0x40`–`0x53` on every stored write.**
+  BTS marks `+0x32`–`0x53` as padding; the 20 bytes there are a
+  permutation of 0–19 (an internal processing order?). Every factory channel
+  held `11 0B 0F 05 06 02 0D 0C 04 01 07 08 09 12 00 03 0A 13 0E 10`; after
+  any stored write A4 holds `0B 0F 05 06 0A 02 04 00 0D 0C 01 07 11 08 09 12
+  03 0E 10 13`, even when the original bytes are written back. Temporary-patch
+  writes leave it alone. So `--verify` on a stored write fails on these
+  bytes until the codec treats them as amp-owned. No audible effect checked.
+- Persistence across a power cycle: not yet tested.
+
 ### Community cross-check (2026-11-27)
 
 Sources: VController_v3 (Catrinus Feddema, GPL-2.0-or-later,
