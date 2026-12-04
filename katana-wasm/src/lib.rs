@@ -317,6 +317,14 @@ pub fn field_help(path: &str) -> Option<String> {
     katana_core::catalog::params().help(path).map(String::from)
 }
 
+/// What a catalog value is, e.g. `valueHelp("booster_type", 10)` describes
+/// BLUES DRIVE; for the type catalogs (booster, MOD/FX, delay, reverb, amp,
+/// pedal FX and the per-type modes). `undefined` when there is no text.
+#[wasm_bindgen(js_name = valueHelp)]
+pub fn value_help(catalog: &str, value: u8) -> Option<String> {
+    katana_core::mk2::help::value_help(catalog, value).map(String::from)
+}
+
 /// One catalog entry.
 #[derive(Serialize, Tsify)]
 #[tsify(into_wasm_abi)]

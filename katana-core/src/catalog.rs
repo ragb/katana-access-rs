@@ -104,10 +104,20 @@ fn meta(prefix: &str, area_label: &'static str, area: &AreaMap, b: &Bind) -> Par
         && p.min == 0
         && p.max >= 10;
     // The range, unit and value names are in `kind` / `catalog` already; help
-    // only carries what they don't say.
-    let help = match b.ty {
-        Ty::Text => format!("Up to {} printable ASCII characters.", p.enc.width()),
-        _ => String::new(),
+    // only carries what they don't say: the manuals' explanation
+    // (`mk2::help`) and, for text, the allowed characters.
+    let text = match b.ty {
+        Ty::Text => Some(format!(
+            "Up to {} printable ASCII characters.",
+            p.enc.width()
+        )),
+        _ => None,
+    };
+    let help = match (mk2::help::param_help(prefix, b.path), text) {
+        (Some(h), Some(t)) => format!("{h} {t}"),
+        (Some(h), None) => h.to_string(),
+        (None, Some(t)) => t,
+        (None, None) => String::new(),
     };
     ParamMeta {
         path: leak(format!("{prefix}.{}", b.path)),

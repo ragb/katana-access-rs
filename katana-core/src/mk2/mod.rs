@@ -3,6 +3,7 @@
 //! catalogs; [`doc`] the document types.
 
 pub mod doc;
+pub mod help;
 pub mod map;
 
 use crate::codec::AreaMap;
