@@ -9,7 +9,7 @@ katana_map.json, generated with the Rust tables by tools/gen/gen_map.py.
     .venv\Scripts\python.exe katanaprobe.py listen 120       # log what the amp pushes (questions 3, 4)
     .venv\Scripts\python.exe katanaprobe.py rq1 60000010 16  # one read
     .venv\Scripts\python.exe katanaprobe.py revtest          # one harmless write to the temporary patch
-    .venvScriptspython.exe katanaprobe.py colourtest       # reverb colour: write, type, button press (Q8)
+    .venv\Scripts\python.exe katanaprobe.py colourtest       # reverb colour: write, type, button press (Q8)
 
 BOSS TONE STUDIO must be closed: only one program can open the port. Set
 KATANA_PORT to a port-name substring if the port is not called "KATANA".
