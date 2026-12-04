@@ -9,6 +9,7 @@ katana_map.json, generated with the Rust tables by tools/gen/gen_map.py.
     .venv\Scripts\python.exe katanaprobe.py listen 120       # log what the amp pushes (questions 3, 4)
     .venv\Scripts\python.exe katanaprobe.py rq1 60000010 16  # one read
     .venv\Scripts\python.exe katanaprobe.py revtest          # one harmless write to the temporary patch
+    .venvScriptspython.exe katanaprobe.py colourtest       # reverb colour: write, type, button press (Q8)
 
 BOSS TONE STUDIO must be closed: only one program can open the port. Set
 KATANA_PORT to a port-name substring if the port is not called "KATANA".
@@ -51,6 +52,7 @@ COMM_MODE = 0x7F000001
 TEMPORARY = 0x60000000
 CURRENT_CHANNEL = 0x00010000
 USER_PATCH = 0x10000000
+REVERB_BUTTON = 0x7F010105
 SLOTS = ["PANEL", "A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4"]
 
 
@@ -172,7 +174,9 @@ class Amp:
         """Only editor mode and the temporary patch are writable here."""
         in_temp = TEMPORARY <= addr and pack(addr) + len(data) <= pack(TEMPORARY) + 0x1000
         channel = addr == CURRENT_CHANNEL and len(data) == 2 and data[0] == 0 and data[1] < 9
-        if addr != COMM_MODE and not in_temp and not channel:
+        # The REVERB colour button, as BTS presses it (user approved, Q8).
+        reverb_button = addr == REVERB_BUTTON and data == [0]
+        if addr != COMM_MODE and not in_temp and not channel and not reverb_button:
             raise RuntimeError(f"refusing to write {addr:08X}")
         self.send(self.frame(DT1, addr, data))
 
@@ -461,6 +465,103 @@ def cmd_revtest():
         a.close()
 
 
+COLOUR_WATCH = [
+    "variations.reverb_selected", "reverb.on", "reverb.reverb_type", "delay2.delay_type",
+    "variations.reverb_green", "variations.reverb_red", "variations.reverb_yellow",
+    "variations.delay2_green", "variations.delay2_red", "variations.delay2_yellow",
+    "variations.reverb_layer_green", "variations.reverb_layer_red",
+    "variations.reverb_layer_yellow", "panel.reverb", "panel.reverb_led",
+]
+
+
+def temp_addr(path: str) -> int:
+    patch = MAP["areas"]["patch"]
+    p = next(x for x in patch["params"] if x["path"] == path)
+    return addn(add(TEMPORARY, int(patch["blocks"][p["block"]]["addr"], 16)), p["off"])
+
+
+def cmd_colourtest():
+    """Q8: how the reverb colour behaves. Temporary patch and the REVERB
+    button only; every step is put back."""
+    log = logger(LOGS / "colourtest.log")
+    a = Amp(log)
+
+    def state() -> dict[str, int]:
+        out = {}
+        for path in COLOUR_WATCH:
+            _, d = a.read(temp_addr(path), 1, quiet_ms=150)
+            out[path] = d[0] if d else -1
+        return out
+
+    def show(title: str, s: dict[str, int], base: dict[str, int] | None = None):
+        diff = {k: v for k, v in s.items() if base is None or base[k] != v}
+        log(f"{title}: {diff if base is not None else s}")
+
+    def pushes(title: str):
+        got = a.drain(400)
+        for f in got:
+            p = a.parse_dt1(f)
+            if p:
+                log(f"  {title} push {p[0]:08X} = {hexs(p[1])}")
+
+    def write(path: str, v: int):
+        a.dt1(temp_addr(path), [v])
+        time.sleep(0.25)
+
+    try:
+        a.identity()
+        a.editor_on()
+        a.drain(300)
+        orig = state()
+        show("start", orig)
+        sel = orig["variations.reverb_selected"]
+        nxt = (sel + 1) % 3
+
+        # A: write the lit colour only.
+        write("variations.reverb_selected", nxt)
+        pushes("A")
+        show("A after writing reverb_selected", state(), orig)
+        write("variations.reverb_selected", sel)
+        pushes("A restore")
+        show("A restored", state(), orig)
+
+        # B: write the reverb type only (to the next colour's type, if different).
+        lit_slot = f"variations.reverb_{['green', 'red', 'yellow'][sel]}"
+        other = next((orig[f"variations.reverb_{c}"] for c in ("green", "red", "yellow")
+                      if orig[f"variations.reverb_{c}"] != orig["reverb.reverb_type"]), None)
+        if other is None:
+            other = 4 if orig["reverb.reverb_type"] != 4 else 3
+        write("reverb.reverb_type", other)
+        pushes("B")
+        show(f"B after writing reverb_type {other}", state(), orig)
+        write("reverb.reverb_type", orig["reverb.reverb_type"])
+        write(lit_slot, orig[lit_slot])
+        pushes("B restore")
+        show("B restored", state(), orig)
+
+        # C: press the REVERB button, as BTS does.
+        cur = state()
+        for i in range(4):
+            a.dt1(REVERB_BUTTON, [0])
+            time.sleep(0.3)
+            pushes(f"C press {i + 1}")
+            now = state()
+            show(f"C after press {i + 1}", now, orig)
+            if i > 0 and now == orig:
+                log(f"C back to the start after {i + 1} presses")
+                break
+            cur = now
+        final = state()
+        if final != orig:
+            log("C did not come back by pressing; writing the original values")
+            for path in COLOUR_WATCH:
+                if not path.startswith("panel.") and final[path] != orig[path]:
+                    write(path, orig[path])
+            show("C restored", state(), orig)
+    finally:
+        a.close()
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
     if not args or args[0] == "ports":
@@ -481,5 +582,7 @@ if __name__ == "__main__":
         cmd_devtest()
     elif args[0] == "revtest":
         cmd_revtest()
+    elif args[0] == "colourtest":
+        cmd_colourtest()
     else:
         sys.exit(__doc__)

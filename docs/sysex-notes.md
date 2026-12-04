@@ -203,14 +203,37 @@ Probe: `katanaprobe.py read`, `devtest`, `revtest`; logs in
 5. *(answered by BTS, above)*
 6. Can BTS `.tsl` liveset files be imported? (format: JSON; BTS's
    `liveset_converter.js` and `ktn_mk1_model.js` read them.)
-7. *(first half answered, session 1, below)* Does writing a stored patch's
-   address persist across a power cycle? (Needs a stored write: ask first.)
-8. Colours: does writing `variations.*_selected` (temporary patch) relight
-   the button and switch the type, as the button command does? Does writing
-   only the type (e.g. `booster.booster_type`) also change the lit colour's
-   slot? And what exactly does `7F 01 01 0n` do (one press = next colour, or
-   off, as the panel cycles)? The user approved testing `7F 01 01 05`
-   (reverb) on the temporary patch at low volume; the amp was offline.
+7. *(answered, session 2, below)* Stored writes persist across a power cycle.
+8. *(answered for reverb, session 2, below)* How colours behave.
+
+### Q7, persistence (verified, session 2, 2026-12-04)
+
+A4 renamed to `Classic Crunch2` with `sync a4 --verify` in session 1 still
+read `Classic Crunch2` after the amp was switched off and on. Restored from
+the backup with `sync a4 --verify` (passed).
+
+### Q8, colours (verified for reverb, session 2, `katanaprobe.py colourtest`)
+
+Temporary patch, editor mode on, amp on A: CH1 with reverb red (SPRING,
+delay 2 type 7) lit. Every step was put back; a dump before and after
+matched.
+
+- **Writing `variations.reverb_selected` switches like the button.** Writing
+  2 (yellow) made the amp set `reverb.reverb_type` 3 and `delay2.delay_type`
+  8 (the yellow slots), move `panel.reverb` and set the LED to yellow, and
+  push those four bytes (`60 00 05 21`, `05 41`, `06 5B`, `06 61`). Writing
+  1 back restored it all.
+- **Writing only the type rewrites the lit colour's slot.** Writing
+  `reverb.reverb_type` 4 made `variations.reverb_red` 4 as well (pushed
+  `60 00 06 31`). So the amp keeps type = lit colour's slot both ways.
+- **`7F 01 01 05` = one press of the REVERB colour button:** red → yellow →
+  green → red, three presses back to the start. The effect stays on. Each
+  press pushes `variations.reverb_selected` (`60 00 06 3D`), the reverb and
+  delay 2 types, `panel.reverb` and the LED. Layer modes (all REVERB here)
+  were not touched.
+- The web editor writes both the colour and the type; the amp accepts that
+  (the second write agrees with what the first one did). Writing just the
+  colour would be enough.
 
 ### Q7, channel select (verified, session 1)
 
