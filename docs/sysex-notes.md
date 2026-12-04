@@ -99,6 +99,16 @@ Each knob (booster, MOD, FX, delay, reverb) also stores a type per colour
 (`Patch_2`: `FXBOX_ASGN_*_G/R/Y`) and which colour is selected
 (`FXBOX_SEL_*`).
 
+**The effect's type is a copy of the lit colour's type** (checked in all ten
+session 1 dumps): `booster.booster_type` = `variations.booster_<lit>`, the
+same for MOD, FX, delay and reverb, and `delay2.delay_type` =
+`variations.delay2_<lit reverb colour>`; Delay 2 has no button and follows
+the reverb colour. BTS's detail pages edit only the lit type; its EFFECTS
+page assigns the three colours. To light another colour BTS writes the panel
+button command `7F 01 01 01`–`05` and lets the amp swap the types; it never
+writes `FXBOX_SEL_*` itself. The web editor keeps the copy and the colour
+equal when you change either (writes both); see Q8.
+
 ### Reads and writes (BTS)
 
 - Every block is read with RQ1s of at most 128 bytes; padding bytes inside a
@@ -195,6 +205,12 @@ Probe: `katanaprobe.py read`, `devtest`, `revtest`; logs in
    `liveset_converter.js` and `ktn_mk1_model.js` read them.)
 7. *(first half answered, session 1, below)* Does writing a stored patch's
    address persist across a power cycle? (Needs a stored write: ask first.)
+8. Colours: does writing `variations.*_selected` (temporary patch) relight
+   the button and switch the type, as the button command does? Does writing
+   only the type (e.g. `booster.booster_type`) also change the lit colour's
+   slot? And what exactly does `7F 01 01 0n` do (one press = next colour, or
+   off, as the panel cycles)? The user approved testing `7F 01 01 05`
+   (reverb) on the temporary patch at low volume; the amp was offline.
 
 ### Q7, channel select (verified, session 1)
 
